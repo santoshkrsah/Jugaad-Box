@@ -34,9 +34,20 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; color:inherit; text-decoration:none; }
   .card:hover, .card:focus-visible { border-color:var(--brand); }
-  .icon { font-size:32px; }
+  .card { min-width:0; overflow-wrap:break-word; }
+  .icon { font-size:32px; height:48px; display:flex; align-items:center; }
   .card h2 { font-size:18px; margin:10px 0 4px; }
   .card p { color:var(--muted); font-size:14px; margin:0; }
+  @media (max-width:560px) {
+    main { padding:28px 12px 40px; }
+    h1 { font-size:28px; }
+    .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .card { padding:14px; }
+    .card h2 { font-size:15px; line-height:1.3; }
+    .card p { font-size:13px; }
+    .icon { font-size:28px; height:40px; }
+    .icon img { width:36px; height:36px; }
+  }
 </style>
 </head>
 <body>
