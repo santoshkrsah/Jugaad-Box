@@ -36,7 +36,12 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   h1 img { flex:none; }
   .search { display:block; width:100%; max-width:480px; margin:0 0 20px; padding:11px 14px; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px; }
   .search:focus { outline:none; border-color:var(--brand); }
-  .card[hidden] { display:none; }
+  .item { position:relative; min-width:0; }
+  .item[hidden] { display:none; }
+  .item .card { height:100%; }
+  .star { position:absolute; top:8px; right:8px; width:40px; height:40px; padding:0; border:0; border-radius:10px; background:none; color:var(--muted); font-size:24px; line-height:1; cursor:pointer; }
+  .star:hover, .star:focus-visible { background:var(--bg); }
+  .star[aria-pressed="true"] { color:#f59e0b; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; color:inherit; text-decoration:none; }
   .card:hover, .card:focus-visible { border-color:var(--brand); }
@@ -66,11 +71,14 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   <input type="search" id="search" class="search" placeholder="🔍 Search tools…" aria-label="Search tools" autocomplete="off">
   <div class="grid">
 <?php foreach ($tools as $t): ?>
+    <div class="item" data-path="<?= e($t['path']) ?>">
     <a class="card" href="<?= e($t['path']) ?>">
       <div class="icon"><?php if (preg_match('/^[\w-]+\.(svg|png)$/', $t['icon'])): ?><img src="<?= e($t['path'] . $t['icon']) ?>" alt="" width="44" height="44"><?php else: ?><?= e($t['icon']) ?><?php endif; ?></div>
       <h2><?= e($t['name']) ?></h2>
       <p><?= e($t['description']) ?></p>
     </a>
+    <button type="button" class="star" aria-pressed="false" aria-label="Favourite <?= e($t['name']) ?>" title="Favourite">☆</button>
+    </div>
 <?php endforeach; ?>
   </div>
 <?php if (!$tools): ?>
@@ -79,24 +87,58 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   <p class="sub" id="nomatch" role="status" hidden>No matching tool found.</p>
 </main>
 <script>
-  // Show only the cards whose name or description has every typed word. Enter opens the first one.
   const search = document.getElementById('search');
-  const cards = [...document.querySelectorAll('.card')];
+  const grid = document.querySelector('.grid');
+  const items = [...grid.children]; // in name order
+
+  // Favourite tools come first. The choice is remembered in this browser.
+  const favourites = () => { try { return JSON.parse(localStorage.getItem('favourites')) || []; } catch { return []; } };
+  const arrange = (list = favourites()) => {
+    const isFavourite = item => list.includes(item.dataset.path);
+    for (const item of items) {
+      const star = item.querySelector('.star');
+      star.setAttribute('aria-pressed', isFavourite(item));
+      star.textContent = isFavourite(item) ? '★' : '☆';
+    }
+    grid.append(...[...items].sort((a, b) => isFavourite(b) - isFavourite(a)));
+  };
+  grid.addEventListener('click', e => {
+    const star = e.target.closest('.star');
+    if (!star) return;
+    const path = star.parentElement.dataset.path;
+    const list = favourites();
+    const next = list.includes(path) ? list.filter(p => p !== path) : [...list, path];
+    try { localStorage.setItem('favourites', JSON.stringify(next)); } catch {}
+    arrange(next);
+    star.focus(); // moving the card drops the focus
+  });
+
+  // Show only the cards whose name or description has every typed word. Enter opens the first one.
   const filter = () => {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    for (const card of cards) {
-      const text = card.textContent.toLowerCase();
-      card.hidden = !words.every(w => text.includes(w));
+    for (const item of items) {
+      const text = item.querySelector('.card').textContent.toLowerCase();
+      item.hidden = !words.every(w => text.includes(w));
     }
-    document.getElementById('nomatch').hidden = !cards.length || cards.some(c => !c.hidden);
+    document.getElementById('nomatch').hidden = !items.length || items.some(i => !i.hidden);
   };
   search.addEventListener('input', filter);
   search.addEventListener('keydown', e => {
-    const first = cards.find(c => !c.hidden);
-    if (e.key === 'Enter' && search.value.trim() && first) location.href = first.href;
+    const first = [...grid.children].find(i => !i.hidden);
+    if (e.key === 'Enter' && search.value.trim() && first) location.href = first.querySelector('.card').href;
   });
-  filter(); // the browser may restore the typed text after "back"
-  addEventListener('pageshow', filter);
+
+  // "/" jumps to the search box.
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || document.activeElement === search) return;
+    e.preventDefault();
+    search.focus();
+  });
+
+  // Also on "back", when the browser may restore the typed text.
+  const refresh = () => { arrange(); filter(); };
+  refresh();
+  addEventListener('pageshow', refresh);
 </script>
 </body>
 </html>

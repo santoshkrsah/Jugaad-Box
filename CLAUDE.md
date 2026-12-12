@@ -22,6 +22,14 @@ mat lo, bas click karo."
   cards per row on phones. All pages use the same wide layout (max 1280px).
 - The site stays hidden from search engines. No password on the site for now.
 
+## Parking lot
+
+Ideas put off for later. When the owner asks "parking lot?", list these. Add or
+remove items only when the owner says so. Do not build them unasked.
+
+1. Categories on the home page (All, PDF, Image, Text filter buttons). Worth it
+   once there are 8 to 10 tools.
+
 ## Repos
 
 Each folder is its own git repo. Commit and push a change in the repo that owns it.
@@ -55,7 +63,10 @@ copy has its own `ADMIN_PASSWORD`, so never upload a local `config.php` over it.
 
 - `index.php`: home page. Shows one card for every `*/tool.json` (`name`,
   `description`, `icon` = emoji or an image file in the tool folder), sorted by
-  name, with a search box. A new tool appears without editing this file.
+  name, with a search box ("/" focuses it) and a star to pin favourites (saved
+  in the browser). A new tool appears without editing this file.
+- `404.html`: the error page, used by `.htaccess` and by unknown short links in
+  `link-shortener/r.php`. Its paths start with "/".
 - `theme.js`: shared dark/light button and noindex meta. Tools load it as
   `../theme.js`, put the button in `[data-theme-slot]`, and define dark colours
   under `:root[data-theme="dark"]`.
