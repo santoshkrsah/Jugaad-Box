@@ -20,6 +20,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; }
   @media (prefers-color-scheme: dark) {
