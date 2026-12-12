@@ -19,6 +19,9 @@ folders.
    `favicon.svg`.
 
 
+3. For the shared dark/light button, load `<script src="../theme.js"></script>`
+   in `<head>`, define dark colours under `:root[data-theme="dark"]`, and put
+   `<span data-theme-slot></span>` where the button should appear.
 3. Add `my-tool/.gitignore` with `config.php` if the tool holds passwords.
 4. Run `git init` inside `my-tool/` and push it to a new GitHub repo.
 5. Upload the folder to `htdocs/my-tool/`.

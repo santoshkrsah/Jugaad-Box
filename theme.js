@@ -1,0 +1,40 @@
+// Dark / light switch shared by the home page and every tool.
+// Load it in <head>. The button goes into the element marked data-theme-slot,
+// or to the top right corner when a page has none.
+(() => {
+  const root = document.documentElement;
+  const device = matchMedia('(prefers-color-scheme: dark)');
+  const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+  const apply = () => { root.dataset.theme = saved() || (device.matches ? 'dark' : 'light'); };
+  apply(); // before the page paints, so it does not flash
+  addEventListener('storage', apply); // other open tabs follow
+  device.addEventListener('change', apply);
+
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    :root { color-scheme:light; }
+    :root[data-theme="dark"] { color-scheme:dark; }
+    #theme, #theme:hover { flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; }
+    #theme:hover, #theme:focus-visible { border-color:var(--brand); }
+    #theme.floating { position:fixed; top:12px; right:12px; }
+    #theme .sun, :root[data-theme="dark"] #theme .moon { display:none; }
+    :root[data-theme="dark"] #theme .sun { display:block; }
+  </style>`);
+
+  addEventListener('DOMContentLoaded', () => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'theme';
+    button.title = 'Dark / light mode';
+    button.setAttribute('aria-label', 'Switch between dark and light mode');
+    button.innerHTML =
+      '<svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5Z"/></svg>' +
+      '<svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+    button.onclick = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    };
+    const slot = document.querySelector('[data-theme-slot]');
+    if (!slot) button.className = 'floating';
+    (slot || document.body).append(button);
+  });
+})();
