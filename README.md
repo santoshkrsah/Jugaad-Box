@@ -26,6 +26,8 @@ folders.
 5. Run `git init` inside `my-tool/` and push it to a new GitHub repo.
 6. Upload the folder to `htdocs/my-tool/`.
 
+7. Add a section for the tool in `help.html`, with the folder name as its `id`.
+
 The whole site is hidden from search engines (root `.htaccess` and `theme.js`).
 Also add `<meta name="robots" content="noindex, nofollow">` to each new page.
 

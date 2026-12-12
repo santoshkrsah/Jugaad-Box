@@ -22,6 +22,11 @@ mat lo, bas click karo."
   cards per row on phones. All pages use the same wide layout (max 1280px).
 - The site stays hidden from search engines. No password on the site for now.
 
+## Keep Help up to date
+
+Whenever a tool or feature is added, changed or removed, update `help.html` in the
+same change. Each tool has a section whose `id` is its folder name.
+
 ## Parking lot
 
 Ideas put off for later. When the owner asks "parking lot?", list these. Add or
@@ -65,6 +70,8 @@ copy has its own `ADMIN_PASSWORD`, so never upload a local `config.php` over it.
   `description`, `icon` = emoji or an image file in the tool folder), sorted by
   name, with a search box ("/" focuses it) and a star to pin favourites (saved
   in the browser). A new tool appears without editing this file.
+- `help.html`: how to use each tool. `theme.js` adds a footer with a Help link to
+  every page (not to pages with `data-no-footer` on `<html>`).
 - `404.html`: the error page, used by `.htaccess` and by unknown short links in
   `link-shortener/r.php`. Its paths start with "/".
 - `theme.js`: shared dark/light button and noindex meta. Tools load it as

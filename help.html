@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-no-footer>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Help · Jugaad Box</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="theme.js"></script>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; }
+  :root[data-theme="dark"] { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#818cf8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1280px; margin:0 auto; padding:12px 16px 40px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .back { color:var(--muted); text-decoration:none; font-size:14px; }
+  h1 { font-size:26px; line-height:1.25; margin:8px 0; }
+  h2 { font-size:20px; margin:0 0 8px; }
+  h3 { font-size:16px; margin:18px 0 4px; }
+  a { color:var(--brand); }
+  p { margin:6px 0; }
+  ul, ol { margin:6px 0; padding-left:22px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px; }
+  nav a { padding:8px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); text-decoration:none; color:var(--ink); font-size:14px; }
+  nav a:hover { border-color:var(--brand); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; scroll-margin-top:12px; overflow-wrap:break-word; }
+  .note { color:var(--muted); font-size:14px; }
+  @media (max-width:560px) { main { padding:12px 12px 32px; } section { padding:14px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="./">← All tools</a>
+    <span data-theme-slot></span>
+  </div>
+  <h1>Help: how to use Jugaad Box</h1>
+  <nav>
+    <a href="#home">Home page</a>
+    <a href="#link-shortener">Link Shortener</a>
+    <a href="#QR-Code-Generator">QR Code Generator</a>
+    <a href="#Diff-Checker">Diff Checker</a>
+  </nav>
+
+  <section id="home">
+    <h2>Home page</h2>
+    <ul>
+      <li><b>Open a tool:</b> click its card.</li>
+      <li><b>Search:</b> type in the search box. Press <b>/</b> on your keyboard to jump to it, and <b>Enter</b> to open the first result.</li>
+      <li><b>Favourites:</b> click ☆ on a card to move that tool to the top. Click ★ to remove it. This is remembered in this browser only.</li>
+      <li><b>Dark / light mode:</b> use the sun or moon button at the top.</li>
+    </ul>
+  </section>
+
+  <section id="link-shortener">
+    <h2>Link Shortener</h2>
+    <p>Turns a long link into a short one and counts its clicks. Creating and deleting links needs the owner's password; opening a short link does not.</p>
+    <ol>
+      <li>Log in with the password.</li>
+      <li>Paste the long link.</li>
+      <li>Optional: type a custom name of 3 to 30 letters, numbers, <b>-</b> or <b>_</b>.</li>
+      <li>Click <b>Shorten</b>, then <b>Copy</b>.</li>
+    </ol>
+    <p><b>Your links</b> shows every link with its click count and date. You can copy or delete each one. A deleted link stops working.</p>
+    <p class="note">Anyone who has a short link can open it. Use <b>Log out</b> on a shared computer.</p>
+  </section>
+
+  <section id="QR-Code-Generator">
+    <h2>QR Code Generator</h2>
+    <h3>1. Choose the content</h3>
+    <ul>
+      <li><b>Link / Text:</b> a website address or any text.</li>
+      <li><b>Wi-Fi:</b> network name, password and security type, so guests can join by scanning.</li>
+      <li><b>UPI payment:</b> UPI ID, name and an optional amount.</li>
+      <li><b>Phone:</b> a number to call.</li>
+    </ul>
+    <h3>2. Design it (optional)</h3>
+    <ul>
+      <li><b>Frame:</b> pick a frame or none, and change its text and colour.</li>
+      <li><b>Shape &amp; colour:</b> pattern, corners, colours and gradient.</li>
+      <li><b>Logo:</b> add your own image in the middle, in three sizes.</li>
+      <li><b>Level:</b> a higher level survives scratches and dirt better.</li>
+    </ul>
+    <h3>3. Download</h3>
+    <p>Choose a size, then <b>PNG</b> for sharing or <b>SVG</b> for large printing.</p>
+    <p class="note">Keep the code dark on a light background, and scan it with your phone before printing. Nothing you type is sent anywhere.</p>
+  </section>
+
+  <section id="Diff-Checker">
+    <h2>Diff Checker</h2>
+    <p>Shows what changed between two versions. Choose a tab, add the original on the left and the changed one on the right. Everything stays in your browser.</p>
+    <h3>Text</h3>
+    <ul>
+      <li>Paste the text, or use <b>Open file</b>, or drop a file (up to 5 MB). Then click <b>Find difference</b>.</li>
+      <li><b>Try example</b> shows how it works. <b>Swap</b> exchanges the two sides, <b>Clear</b> empties them.</li>
+      <li>View side by side or unified, highlight words or characters, hide unchanged lines, or ignore spaces, capital letters and blank lines.</li>
+      <li><b>← Use right</b> and <b>Use left →</b> copy one change across. <b>↑ ↓</b> move between changes. <b>Download patch</b> saves the changes as a file.</li>
+    </ul>
+    <h3>Images</h3>
+    <ul>
+      <li>Views: highlight changes, side by side, slider, fade, flicker and subtract.</li>
+      <li>Move <b>Ignore small changes</b> to skip tiny colour differences. Tick <b>Stretch to the same size</b> if the two images differ in size.</li>
+      <li><b>Download difference</b> saves the result. Images over 24 megapixels are too large.</li>
+    </ul>
+    <h3>Documents</h3>
+    <ul>
+      <li>PDF, Word (.docx), PowerPoint (.pptx) and text files. Save old .doc or .ppt files in a new format first.</li>
+      <li><b>Text</b> compares the words. <b>Page images</b> compares how PDF pages look (first 30 pages); use it for scanned PDFs.</li>
+    </ul>
+    <h3>Excel</h3>
+    <ul>
+      <li>.xlsx, .xlsm, .csv and .tsv files. Save old .xls files as .xlsx first.</li>
+      <li><b>Smart</b> matching finds inserted rows; <b>By row number</b> compares row 1 with row 1, and so on.</li>
+      <li>Tick <b>Changed rows only</b> to hide the rest. The table shows the first 3000 rows.</li>
+    </ul>
+    <h3>Folders</h3>
+    <ul>
+      <li>Choose both folders. Each file is marked added, removed or changed. Click a text file to see its changes.</li>
+      <li>The browser may ask you to confirm an "upload". Nothing is uploaded.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

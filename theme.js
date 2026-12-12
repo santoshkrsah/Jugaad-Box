@@ -2,6 +2,7 @@
 // Load it in <head>. The button goes into the element marked data-theme-slot,
 // or to the top right corner when a page has none.
 (() => {
+  const site = new URL('.', document.currentScript.src).href; // the folder this file is in
   const root = document.documentElement;
   const device = matchMedia('(prefers-color-scheme: dark)');
   const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
@@ -18,6 +19,8 @@
     #theme, #theme:hover { flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; }
     #theme:hover, #theme:focus-visible { border-color:var(--brand); }
     #theme.floating { position:fixed; top:12px; right:12px; }
+    #site-footer { text-align:center; padding:16px; border-top:1px solid var(--line); font-size:14px; }
+    #site-footer a { color:var(--muted); }
     #theme .sun, :root[data-theme="dark"] #theme .moon { display:none; }
     :root[data-theme="dark"] #theme .sun { display:block; }
   </style>`);
@@ -38,5 +41,16 @@
     const slot = document.querySelector('[data-theme-slot]');
     if (!slot) button.className = 'floating';
     (slot || document.body).append(button);
+
+    // Footer with the Help link, opened at the section for the current tool.
+    if (root.hasAttribute('data-no-footer')) return;
+    const tool = location.href.startsWith(site) ? location.href.slice(site.length).split(/[/?#]/)[0] : '';
+    const footer = document.createElement('footer');
+    footer.id = 'site-footer';
+    const help = document.createElement('a');
+    help.href = site + 'help.html' + (tool && !tool.includes('.') ? '#' + tool : '');
+    help.textContent = 'Help';
+    footer.append(help);
+    document.body.append(footer);
   });
 })();
