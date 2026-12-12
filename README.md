@@ -22,12 +22,21 @@ folders.
 3. For the shared dark/light button, load `<script src="../theme.js"></script>`
    in `<head>`, define dark colours under `:root[data-theme="dark"]`, and put
    `<span data-theme-slot></span>` where the button should appear.
-3. Add `my-tool/.gitignore` with `config.php` if the tool holds passwords.
-4. Run `git init` inside `my-tool/` and push it to a new GitHub repo.
-5. Upload the folder to `htdocs/my-tool/`.
+4. Add `my-tool/.gitignore` with `config.php` if the tool holds passwords.
+5. Run `git init` inside `my-tool/` and push it to a new GitHub repo.
+6. Upload the folder to `htdocs/my-tool/`.
 
 The whole site is hidden from search engines (root `.htaccess` and `theme.js`).
 Also add `<meta name="robots" content="noindex, nofollow">` to each new page.
 
 Short links live at the root (`/abc123`), so do not name a tool folder the same
 as an existing short link.
+
+## Which repo gets a change
+
+| Change in | Repo |
+| --- | --- |
+| `link-shortener/` | github.com/santoshkrsah/link-shortener |
+| `QR-Code-Generator/` | github.com/santoshkrsah/QR-Code-Generator |
+| `Diff-Checker/` | github.com/santoshkrsah/Diff-Checker |
+| Everything else (home page, `theme.js`, root `.htaccess`) | github.com/santoshkrsah/Jugaad-Box |
