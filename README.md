@@ -1,0 +1,23 @@
+# Tools home page
+
+Home page for tools.infy.click (PHP, InfinityFree). `index.php` shows a card for
+every folder that has a `tool.json`.
+
+Each tool lives in its own folder with its own git repo. This repo ignores those
+folders.
+
+## Add a new tool
+
+1. Create a folder, for example `my-tool/`, with its own `index.php`.
+2. Add `my-tool/tool.json`:
+
+   ```json
+   { "name": "My Tool", "description": "What it does.", "icon": "🛠️" }
+   ```
+
+3. Add `my-tool/.gitignore` with `config.php` if the tool holds passwords.
+4. Run `git init` inside `my-tool/` and push it to a new GitHub repo.
+5. Upload the folder to `htdocs/my-tool/`.
+
+Short links live at the root (`/abc123`), so do not name a tool folder the same
+as an existing short link.

@@ -1,0 +1,10 @@
+DirectoryIndex index.php
+Options -Indexes
+
+RewriteEngine On
+RewriteBase /
+# Short links stay at the root: tools.infy.click/abc123 -> link-shortener
+# Real files and tool folders are served as they are.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9_-]+)/?$ link-shortener/r.php?c=$1 [L,QSA]
