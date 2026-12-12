@@ -1,0 +1,108 @@
+# Jugaad Box: project blueprint
+
+Read this first. It is meant to be enough to work on the project on a new PC with
+no chat history. This repo is public: never write passwords, user names, keys or
+other secrets in it.
+
+## What this is
+
+Small web tools at https://tools.infy.click (InfinityFree shared hosting, PHP 8 +
+MySQL, Apache). This folder maps to `htdocs/` on the server.
+
+Site name: **Jugaad Box**. Tagline: "Aap chai piyo, kaam hum kar denge. Tension
+mat lo, bas click karo."
+
+## Working with the owner
+
+- Talks in Hinglish (Roman or Devanagari). Reply the same way, casually ("bhai").
+  Text inside the tools' interface is English.
+- Do not build a new tool until asked. Suggesting ideas when asked is fine.
+- For other small details, use your own judgement.
+- Every design must work on mobile and desktop. The home page shows at least 2
+  cards per row on phones. All pages use the same wide layout (max 1280px).
+- The site stays hidden from search engines. No password on the site for now.
+
+## Repos
+
+Each folder is its own git repo. Commit and push a change in the repo that owns it.
+
+| Folder | Repo (github.com/santoshkrsah/...) |
+| --- | --- |
+| this folder (home page, `theme.js`, root `.htaccess`, favicon, docs) | `Jugaad-Box` |
+| `link-shortener/` | `link-shortener` |
+| `QR-Code-Generator/` | `QR-Code-Generator` |
+| `Diff-Checker/` | `Diff-Checker` |
+
+For a new tool, the owner creates the empty repo and sends the link. The root
+`.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
+
+## Set up on a new PC
+
+```bash
+git clone https://github.com/santoshkrsah/Jugaad-Box.git project
+cd project
+git clone https://github.com/santoshkrsah/link-shortener.git
+git clone https://github.com/santoshkrsah/QR-Code-Generator.git
+git clone https://github.com/santoshkrsah/Diff-Checker.git
+```
+
+Then restore `link-shortener/config.php`, which is **not in git**. Copy it from
+the old PC, or download `htdocs/link-shortener/config.php` with the hosting
+control panel's file manager (`config.sample.php` shows the fields). The server
+copy has its own `ADMIN_PASSWORD`, so never upload a local `config.php` over it.
+
+## How it fits together
+
+- `index.php`: home page. Shows one card for every `*/tool.json` (`name`,
+  `description`, `icon` = emoji or an image file in the tool folder), sorted by
+  name, with a search box. A new tool appears without editing this file.
+- `theme.js`: shared dark/light button and noindex meta. Tools load it as
+  `../theme.js`, put the button in `[data-theme-slot]`, and define dark colours
+  under `:root[data-theme="dark"]`.
+- `.htaccess`: sends `/shortcode` to `link-shortener/r.php`, and sets the
+  `X-Robots-Tag: noindex` header. Do not add a `robots.txt` block: crawlers must
+  fetch a page to see noindex.
+- `README.md`: steps to add a new tool.
+
+### link-shortener (PHP + MySQL)
+
+`index.php` (login and link list), `api.php` (create/delete), `r.php`
+(redirect and click count), `auth.php`, `db.php` (creates the table on first
+use), `config.php` (secret). Short links live at the site root, so aliases may
+not match a root file or folder name.
+
+### QR-Code-Generator (static)
+
+`index.html` holds the whole app: Link/Wi-Fi/UPI/Phone content, and frame,
+shape, colour, logo and error-level design. Draws SVG. `qrcode.js` is
+qrcode-generator (MIT). Frame art is original; do not copy other sites' artwork.
+After changing shapes or frames, check that the codes still decode.
+
+### Diff-Checker (static, runs fully in the browser)
+
+`core.js` (diff algorithm, rendering, file reading), `tools.js` (Text, Images,
+Documents, Excel, Folders), `style.css`, `lib/` (pdf.js). PDF features need a
+web server; they hang when the page is opened as a `file://` page.
+
+## Deploy
+
+FTPS to `ftpupload.net`, path `tools.infy.click/htdocs/`. The FTP user name and
+password are `DB_USER` and `DB_PASS` in `link-shortener/config.php`; pass them
+to curl on stdin and never print them. Upload only the changed files, then
+download each one and compare (Git Bash):
+
+```bash
+get() { sed -n "s/^const $1 = '\(.*\)';.*/\1/p" link-shortener/config.php; }
+run() { printf 'user = "%s:%s"\n' "$(get DB_USER)" "$(get DB_PASS)" | curl -sS -K - --ssl-reqd --tls-max 1.2 --connect-timeout 30 "$@"; }
+R=ftp://ftpupload.net/tools.infy.click/htdocs
+run -T index.php "$R/index.php" && run -o /tmp/check "$R/index.php" && cmp index.php /tmp/check && echo VERIFIED
+```
+
+If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4.
+
+## Checking and known behaviour
+
+- The first PC had no PHP, Node or Python. Static pages were tested with headless
+  Edge; PHP pages with a static HTML preview.
+- InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
+  and it makes scripted HTTP checks of the live site fail.
