@@ -15,6 +15,10 @@ folders.
    { "name": "My Tool", "description": "What it does.", "icon": "🛠️" }
    ```
 
+   `icon` can be an emoji or an image file in the tool folder, such as
+   `favicon.svg`.
+
+
 3. Add `my-tool/.gitignore` with `config.php` if the tool holds passwords.
 4. Run `git init` inside `my-tool/` and push it to a new GitHub repo.
 5. Upload the folder to `htdocs/my-tool/`.

@@ -46,7 +46,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   <div class="grid">
 <?php foreach ($tools as $t): ?>
     <a class="card" href="<?= e($t['path']) ?>">
-      <div class="icon"><?= e($t['icon']) ?></div>
+      <div class="icon"><?php if (preg_match('/^[\w-]+\.(svg|png)$/', $t['icon'])): ?><img src="<?= e($t['path'] . $t['icon']) ?>" alt="" width="44" height="44"><?php else: ?><?= e($t['icon']) ?><?php endif; ?></div>
       <h2><?= e($t['name']) ?></h2>
       <p><?= e($t['description']) ?></p>
     </a>
