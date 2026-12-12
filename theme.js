@@ -19,7 +19,9 @@
     #theme, #theme:hover { flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; }
     #theme:hover, #theme:focus-visible { border-color:var(--brand); }
     #theme.floating { position:fixed; top:12px; right:12px; }
-    #site-footer { text-align:center; padding:16px; border-top:1px solid var(--line); font-size:14px; }
+    /* The footer stays at the bottom of the screen on short pages, and after the content on long ones. */
+    body.has-footer { position:relative; box-sizing:border-box; min-height:100vh; min-height:100dvh; padding-bottom:57px; }
+    #site-footer { position:absolute; left:0; right:0; bottom:0; height:57px; box-sizing:border-box; text-align:center; padding:16px; border-top:1px solid var(--line); font-size:14px; line-height:24px; }
     #site-footer a { color:var(--muted); }
     #theme .sun, :root[data-theme="dark"] #theme .moon { display:none; }
     :root[data-theme="dark"] #theme .sun { display:block; }
@@ -52,5 +54,6 @@
     help.textContent = 'Help';
     footer.append(help);
     document.body.append(footer);
+    document.body.classList.add('has-footer');
   });
 })();
