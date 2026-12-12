@@ -28,9 +28,9 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
-  main { max-width:900px; margin:0 auto; padding:48px 20px 60px; }
-  h1 { font-size:34px; line-height:1.2; margin:0 0 8px; }
-  p.sub { color:var(--muted); margin:0 0 28px; }
+  main { max-width:1280px; margin:0 auto; padding:12px 16px 40px; }
+  h1 { font-size:26px; line-height:1.2; margin:0; }
+  p.sub { color:var(--muted); margin:8px 0 20px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; color:inherit; text-decoration:none; }
   .card:hover, .card:focus-visible { border-color:var(--brand); }
@@ -39,8 +39,8 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   .card h2 { font-size:18px; margin:10px 0 4px; }
   .card p { color:var(--muted); font-size:14px; margin:0; }
   @media (max-width:560px) {
-    main { padding:28px 12px 40px; }
-    h1 { font-size:28px; }
+    main { padding:12px 12px 40px; }
+    h1 { font-size:24px; }
     .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     .card { padding:14px; }
     .card h2 { font-size:15px; line-height:1.3; }
