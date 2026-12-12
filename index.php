@@ -19,6 +19,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Jugaad Box</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script src="theme.js"></script>

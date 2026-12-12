@@ -7,6 +7,8 @@
   const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
   const apply = () => { root.dataset.theme = saved() || (device.matches ? 'dark' : 'light'); };
   apply(); // before the page paints, so it does not flash
+  if (!document.querySelector('meta[name="robots"]'))
+    document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">');
   addEventListener('storage', apply); // other open tabs follow
   device.addEventListener('change', apply);
 

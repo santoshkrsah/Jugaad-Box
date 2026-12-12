@@ -8,3 +8,9 @@ RewriteBase /
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([A-Za-z0-9_-]+)/?$ link-shortener/r.php?c=$1 [L,QSA]
+
+# Keep the whole site, including every future tool, out of search results.
+# Do not block crawlers in robots.txt: they must fetch a page to see this.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
