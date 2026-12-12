@@ -63,7 +63,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
     <span data-theme-slot></span>
   </div>
   <p class="sub">Aap chai piyo, kaam hum kar denge. Tension mat lo, bas click karo.</p>
-  <input type="search" id="search" class="search" placeholder="🔍 Tool dhundo…" aria-label="Search tools" autocomplete="off">
+  <input type="search" id="search" class="search" placeholder="🔍 Search tools…" aria-label="Search tools" autocomplete="off">
   <div class="grid">
 <?php foreach ($tools as $t): ?>
     <a class="card" href="<?= e($t['path']) ?>">
@@ -76,7 +76,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <?php if (!$tools): ?>
   <p class="sub">No tools yet.</p>
 <?php endif; ?>
-  <p class="sub" id="nomatch" role="status" hidden>Aisa koi tool abhi nahi hai.</p>
+  <p class="sub" id="nomatch" role="status" hidden>No matching tool found.</p>
 </main>
 <script>
   // Show only the cards whose name or description has every typed word. Enter opens the first one.
