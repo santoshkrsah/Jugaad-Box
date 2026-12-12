@@ -22,7 +22,8 @@
     /* The footer stays at the bottom of the screen on short pages, and after the content on long ones. */
     body.has-footer { position:relative; box-sizing:border-box; min-height:100vh; min-height:100dvh; padding-bottom:57px; }
     #site-footer { position:absolute; left:0; right:0; bottom:0; height:57px; box-sizing:border-box; text-align:center; padding:16px; border-top:1px solid var(--line); font-size:14px; line-height:24px; }
-    #site-footer a { color:var(--muted); }
+    #site-footer a { color:var(--muted); text-decoration:none; }
+    #site-footer a:hover, #site-footer a:focus-visible { color:var(--brand); }
     #theme .sun, :root[data-theme="dark"] #theme .moon { display:none; }
     :root[data-theme="dark"] #theme .sun { display:block; }
   </style>`);
