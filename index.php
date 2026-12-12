@@ -21,11 +21,20 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+  // Set before the page paints: the saved choice, else the device setting.
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
 <style>
-  :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#818cf8; }
-  }
+  :root { color-scheme:light; --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; }
+  :root[data-theme="dark"] { color-scheme:dark; --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#818cf8; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  #theme { flex:none; width:42px; height:42px; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; }
+  #theme:hover, #theme:focus-visible { border-color:var(--brand); }
+  #theme .sun, :root[data-theme="dark"] #theme .moon { display:none; }
+  :root[data-theme="dark"] #theme .sun { display:block; }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
   main { max-width:900px; margin:0 auto; padding:48px 20px 60px; }
@@ -52,7 +61,13 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 </head>
 <body>
 <main>
-  <h1>🧰 Tools</h1>
+  <div class="top">
+    <h1>🧰 Tools</h1>
+    <button type="button" id="theme" aria-label="Switch between dark and light mode" title="Dark / light mode">
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 14.5A9 9 0 0 1 9.500 3 9 9 0 1 0 21 14.500Z"/></svg>
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+    </button>
+  </div>
   <p class="sub">Small, handy tools. Pick one to get started.</p>
   <div class="grid">
 <?php foreach ($tools as $t): ?>
@@ -67,5 +82,12 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   <p class="sub">No tools yet.</p>
 <?php endif; ?>
 </main>
+<script>
+  document.getElementById('theme').onclick = () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  };
+</script>
 </body>
 </html>
