@@ -1,4 +1,4 @@
-# Tools home page
+# Jugaad Box (home page)
 
 Home page for tools.infy.click (PHP, InfinityFree). `index.php` shows a card for
 every folder that has a `tool.json`.

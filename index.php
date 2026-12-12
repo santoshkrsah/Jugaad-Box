@@ -1,5 +1,5 @@
 <?php
-// Home page: one card for every folder that has a tool.json.
+// Jugaad Box home page: one card for every folder that has a tool.json.
 $tools = [];
 foreach (glob(__DIR__ . '/*/tool.json') ?: [] as $file) {
     $info = json_decode((string)file_get_contents($file), true);
@@ -19,7 +19,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools</title>
+<title>Jugaad Box</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script src="theme.js"></script>
 <style>
@@ -53,10 +53,10 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <body>
 <main>
   <div class="top">
-    <h1>🧰 Tools</h1>
+    <h1>🧰 Jugaad Box</h1>
     <span data-theme-slot></span>
   </div>
-  <p class="sub">Small, handy tools. Pick one to get started.</p>
+  <p class="sub">Aap chai piyo, kaam hum kar denge. Tension mat lo, bas click karo.</p>
   <div class="grid">
 <?php foreach ($tools as $t): ?>
     <a class="card" href="<?= e($t['path']) ?>">
