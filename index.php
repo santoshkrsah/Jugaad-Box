@@ -31,7 +31,12 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
   main { max-width:1280px; margin:0 auto; padding:12px 16px 40px; }
   h1 { font-size:26px; line-height:1.2; margin:0; }
-  p.sub { color:var(--muted); margin:8px 0 20px; }
+  p.sub { color:var(--muted); margin:8px 0 16px; }
+  h1 { display:flex; align-items:center; gap:10px; }
+  h1 img { flex:none; }
+  .search { display:block; width:100%; max-width:480px; margin:0 0 20px; padding:11px 14px; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  .search:focus { outline:none; border-color:var(--brand); }
+  .card[hidden] { display:none; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; color:inherit; text-decoration:none; }
   .card:hover, .card:focus-visible { border-color:var(--brand); }
@@ -54,10 +59,11 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <body>
 <main>
   <div class="top">
-    <h1>🧰 Jugaad Box</h1>
+    <h1><img src="favicon.svg" alt="" width="40" height="40">Jugaad Box</h1>
     <span data-theme-slot></span>
   </div>
   <p class="sub">Aap chai piyo, kaam hum kar denge. Tension mat lo, bas click karo.</p>
+  <input type="search" id="search" class="search" placeholder="🔍 Tool dhundo…" aria-label="Search tools" autocomplete="off">
   <div class="grid">
 <?php foreach ($tools as $t): ?>
     <a class="card" href="<?= e($t['path']) ?>">
@@ -70,6 +76,27 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <?php if (!$tools): ?>
   <p class="sub">No tools yet.</p>
 <?php endif; ?>
+  <p class="sub" id="nomatch" role="status" hidden>Aisa koi tool abhi nahi hai.</p>
 </main>
+<script>
+  // Show only the cards whose name or description has every typed word. Enter opens the first one.
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('.card')];
+  const filter = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    for (const card of cards) {
+      const text = card.textContent.toLowerCase();
+      card.hidden = !words.every(w => text.includes(w));
+    }
+    document.getElementById('nomatch').hidden = !cards.length || cards.some(c => !c.hidden);
+  };
+  search.addEventListener('input', filter);
+  search.addEventListener('keydown', e => {
+    const first = cards.find(c => !c.hidden);
+    if (e.key === 'Enter' && search.value.trim() && first) location.href = first.href;
+  });
+  filter(); // the browser may restore the typed text after "back"
+  addEventListener('pageshow', filter);
+</script>
 </body>
 </html>
