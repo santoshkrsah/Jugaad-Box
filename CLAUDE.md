@@ -41,14 +41,11 @@ remove items only when the owner says so. Do not build them unasked.
    EMI, plus SIP, FD, MF and similar returns.
 3. Build Screenshot to Text (`Screenshot-to-Text/`): e.g. a screenshot with a few
    lines of text becomes text that can be copied.
-4. Build Speed Check (`Speed-Check/`): design left to us, must be user friendly.
-   Stays on InfinityFree for now; results may be inaccurate there, so choose the
-   test source carefully. The owner plans to move to a Hostinger paid plan later.
-5. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
+4. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
    the image edit they want (mostly social media photos and posts) and gets a
    well defined prompt.
 
-Items 2 to 5 already have their folders, with a placeholder `index.html` and
+Items 2 to 4 already have their folders, with a placeholder `index.html` and
 `"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
 owner's PC and the server. The owner sends the repo links when development
 starts; then run `git init` in the folder, replace the placeholder, remove
@@ -64,6 +61,7 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 | `link-shortener/` | `link-shortener` |
 | `QR-Code-Generator/` | `QR-Code-Generator` |
 | `Diff-Checker/` | `Diff-Checker` |
+| `Speed-Check/` | `Speed-Check` |
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
@@ -76,6 +74,7 @@ cd project
 git clone https://github.com/santoshkrsah/link-shortener.git
 git clone https://github.com/santoshkrsah/QR-Code-Generator.git
 git clone https://github.com/santoshkrsah/Diff-Checker.git
+git clone https://github.com/santoshkrsah/Speed-Check.git
 ```
 
 Then restore `link-shortener/config.php`, which is **not in git**. Copy it from
@@ -144,3 +143,10 @@ If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4.
   Edge; PHP pages with a static HTML preview.
 - InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
   and it makes scripted HTTP checks of the live site fail.
+
+### Speed-Check (static)
+
+`index.html` and `speed.js`. Tests against `speed.cloudflare.com/__down` and
+`__up` (requests of 100 MB or more are refused), so the web host does not affect
+the result. `LIMITS` in `speed.js` caps time and data; lower it when testing on a
+mobile connection.
