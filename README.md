@@ -18,6 +18,8 @@ folders.
    `icon` can be an emoji or an image file in the tool folder, such as
    `favicon.svg`.
 
+   Add `"soon": true` to show a "Coming soon" card with no link.
+
 
 3. For the shared dark/light button, load `<script src="../theme.js"></script>`
    in `<head>`, define dark colours under `:root[data-theme="dark"]`, and put

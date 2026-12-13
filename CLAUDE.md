@@ -9,6 +9,9 @@ other secrets in it.
 Small web tools at https://tools.infy.click (InfinityFree shared hosting, PHP 8 +
 MySQL, Apache). This folder maps to `htdocs/` on the server.
 
+Hosting is InfinityFree for now; the owner plans to move to a Hostinger paid plan
+later.
+
 Site name: **Jugaad Box**. Tagline: "Aap chai piyo, kaam hum kar denge. Tension
 mat lo, bas click karo."
 
@@ -34,6 +37,22 @@ remove items only when the owner says so. Do not build them unasked.
 
 1. Categories on the home page (All, PDF, Image, Text filter buttons). Worth it
    once there are 8 to 10 tools.
+2. Build Paisa Calculator (`Paisa-Calculator/`): home, vehicle and personal loan
+   EMI, plus SIP, FD, MF and similar returns.
+3. Build Screenshot to Text (`Screenshot-to-Text/`): e.g. a screenshot with a few
+   lines of text becomes text that can be copied.
+4. Build Speed Check (`Speed-Check/`): design left to us, must be user friendly.
+   Stays on InfinityFree for now; results may be inaccurate there, so choose the
+   test source carefully. The owner plans to move to a Hostinger paid plan later.
+5. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
+   the image edit they want (mostly social media photos and posts) and gets a
+   well defined prompt.
+
+Items 2 to 5 already have their folders, with a placeholder `index.html` and
+`"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
+owner's PC and the server. The owner sends the repo links when development
+starts; then run `git init` in the folder, replace the placeholder, remove
+`"soon"`, and add the tool to `help.html`.
 
 ## Repos
 
@@ -67,7 +86,8 @@ copy has its own `ADMIN_PASSWORD`, so never upload a local `config.php` over it.
 ## How it fits together
 
 - `index.php`: home page. Shows one card for every `*/tool.json` (`name`,
-  `description`, `icon` = emoji or an image file in the tool folder), sorted by
+  `description`, `icon` = emoji or an image file in the tool folder, `"soon": true`
+  for a "Coming soon" card with no link, shown last), sorted by
   name, with a search box ("/" focuses it) and a star to pin favourites (saved
   in the browser). A new tool appears without editing this file.
 - `help.html`: how to use each tool. `theme.js` adds a footer with a Help link to

@@ -9,9 +9,10 @@ foreach (glob(__DIR__ . '/*/tool.json') ?: [] as $file) {
         'name'        => (string)$info['name'],
         'description' => (string)($info['description'] ?? ''),
         'icon'        => (string)($info['icon'] ?? '🧰'),
+        'soon'        => !empty($info['soon']), // announced, not built yet: no link
     ];
 }
-usort($tools, fn($a, $b) => strcasecmp($a['name'], $b['name']));
+usort($tools, fn($a, $b) => [$a['soon'], strtolower($a['name'])] <=> [$b['soon'], strtolower($b['name'])]);
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 ?>
 <!DOCTYPE html>
@@ -46,6 +47,10 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; color:inherit; text-decoration:none; }
   .card:hover, .card:focus-visible { border-color:var(--brand); }
   .card { min-width:0; overflow-wrap:break-word; }
+  .soon .card { border-style:dashed; cursor:default; }
+  .soon .card:hover { border-color:var(--line); }
+  .soon .icon { opacity:.6; }
+  .badge { display:inline-block; margin-top:10px; padding:2px 10px; border:1px solid var(--line); border-radius:99px; color:var(--brand); font-size:12px; font-weight:600; }
   .icon { font-size:32px; height:48px; display:flex; align-items:center; }
   .card h2 { font-size:18px; margin:10px 0 4px; }
   .card p { color:var(--muted); font-size:14px; margin:0; }
@@ -71,13 +76,18 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   <input type="search" id="search" class="search" placeholder="🔍 Search tools…" aria-label="Search tools" autocomplete="off">
   <div class="grid">
 <?php foreach ($tools as $t): ?>
-    <div class="item" data-path="<?= e($t['path']) ?>">
-    <a class="card" href="<?= e($t['path']) ?>">
+    <div class="item<?= $t['soon'] ? ' soon' : '' ?>" data-path="<?= e($t['path']) ?>">
+    <<?= $t['soon'] ? 'div' : 'a href="' . e($t['path']) . '"' ?> class="card">
       <div class="icon"><?php if (preg_match('/^[\w-]+\.(svg|png)$/', $t['icon'])): ?><img src="<?= e($t['path'] . $t['icon']) ?>" alt="" width="44" height="44"><?php else: ?><?= e($t['icon']) ?><?php endif; ?></div>
       <h2><?= e($t['name']) ?></h2>
       <p><?= e($t['description']) ?></p>
+<?php if ($t['soon']): ?>
+      <span class="badge">Coming soon</span>
+    </div>
+<?php else: ?>
     </a>
     <button type="button" class="star" aria-pressed="false" aria-label="Favourite <?= e($t['name']) ?>" title="Favourite">☆</button>
+<?php endif; ?>
     </div>
 <?php endforeach; ?>
   </div>
@@ -97,6 +107,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
     const isFavourite = item => list.includes(item.dataset.path);
     for (const item of items) {
       const star = item.querySelector('.star');
+      if (!star) continue; // coming soon cards
       star.setAttribute('aria-pressed', isFavourite(item));
       star.textContent = isFavourite(item) ? '★' : '☆';
     }
@@ -124,7 +135,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   };
   search.addEventListener('input', filter);
   search.addEventListener('keydown', e => {
-    const first = [...grid.children].find(i => !i.hidden);
+    const first = [...grid.children].find(i => !i.hidden && !i.classList.contains('soon'));
     if (e.key === 'Enter' && search.value.trim() && first) location.href = first.querySelector('.card').href;
   });
 
