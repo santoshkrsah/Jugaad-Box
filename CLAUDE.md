@@ -95,7 +95,9 @@ copy has its own `ADMIN_PASSWORD`, so never upload a local `config.php` over it.
   `link-shortener/r.php`. Its paths start with "/".
 - `theme.js`: shared dark/light button and noindex meta. Tools load it as
   `../theme.js`, put the button in `[data-theme-slot]`, and define dark colours
-  under `:root[data-theme="dark"]`.
+  under `:root[data-theme="dark"]`. Dark colours ("Graphite"): `--bg:#111113;
+  --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035;`, accent text
+  `#9ea8ff`, filled buttons `#5b63e0` (or `#6366f1`) with white text.
 - `.htaccess`: sends `/shortcode` to `link-shortener/r.php`, and sets the
   `X-Robots-Tag: noindex` header. Do not add a `robots.txt` block: crawlers must
   fetch a page to see noindex.
