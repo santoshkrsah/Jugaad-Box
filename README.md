@@ -44,4 +44,5 @@ as an existing short link.
 | `QR-Code-Generator/` | github.com/santoshkrsah/QR-Code-Generator |
 | `Diff-Checker/` | github.com/santoshkrsah/Diff-Checker |
 | `Speed-Check/` | github.com/santoshkrsah/Speed-Check |
+| `Paisa-Calculator/` | github.com/santoshkrsah/Paisa-Calculator |
 | Everything else (home page, `theme.js`, root `.htaccess`) | github.com/santoshkrsah/Jugaad-Box |

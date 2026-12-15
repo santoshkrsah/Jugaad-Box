@@ -37,15 +37,13 @@ remove items only when the owner says so. Do not build them unasked.
 
 1. Categories on the home page (All, PDF, Image, Text filter buttons). Worth it
    once there are 8 to 10 tools.
-2. Build Paisa Calculator (`Paisa-Calculator/`): home, vehicle and personal loan
-   EMI, plus SIP, FD, MF and similar returns.
-3. Build Screenshot to Text (`Screenshot-to-Text/`): e.g. a screenshot with a few
+2. Build Screenshot to Text (`Screenshot-to-Text/`): e.g. a screenshot with a few
    lines of text becomes text that can be copied.
-4. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
+3. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
    the image edit they want (mostly social media photos and posts) and gets a
    well defined prompt.
 
-Items 2 to 4 already have their folders, with a placeholder `index.html` and
+Items 2 and 3 already have their folders, with a placeholder `index.html` and
 `"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
 owner's PC and the server. The owner sends the repo links when development
 starts; then run `git init` in the folder, replace the placeholder, remove
@@ -62,6 +60,7 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 | `QR-Code-Generator/` | `QR-Code-Generator` |
 | `Diff-Checker/` | `Diff-Checker` |
 | `Speed-Check/` | `Speed-Check` |
+| `Paisa-Calculator/` | `Paisa-Calculator` |
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
@@ -75,6 +74,7 @@ git clone https://github.com/santoshkrsah/link-shortener.git
 git clone https://github.com/santoshkrsah/QR-Code-Generator.git
 git clone https://github.com/santoshkrsah/Diff-Checker.git
 git clone https://github.com/santoshkrsah/Speed-Check.git
+git clone https://github.com/santoshkrsah/Paisa-Calculator.git
 ```
 
 Then restore `link-shortener/config.php`, which is **not in git**. Copy it from
@@ -153,3 +153,11 @@ If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4.
 the result. `/meta` there gives the provider name and IP; the IP is shown only on
 request and never saved. `LIMITS` in `speed.js` caps time and data; lower it when testing on a
 mobile connection.
+
+### Paisa-Calculator (static)
+
+`index.html` and `paisa.js`. Tabs: Loan EMI (home, vehicle, personal presets in
+`LOANS`), SIP (with yearly step-up), Lumpsum, FD and RD. FD and RD add interest
+every quarter. Shows the result, a split bar, a stacked column chart per year and
+a year-by-year table. Checked against known answers: ₹30 lakh at 8.5% for 20 years
+gives an EMI of ₹26,035; ₹10,000 SIP at 12% for 10 years gives ₹23,23,391.
