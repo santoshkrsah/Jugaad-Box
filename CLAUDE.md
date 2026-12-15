@@ -156,8 +156,9 @@ mobile connection.
 
 ### Paisa-Calculator (static)
 
-`index.html` and `paisa.js`. Tabs: Loan EMI (home, vehicle, personal presets in
-`LOANS`; reducing or flat rate; optional prepayment that keeps the EMI and cuts
+`index.html` and `paisa.js`. Tabs: Loan EMI (seven loan types in `LOANS`: home, vehicle,
+personal, education with study-period interest, business, property, credit card
+with fee and 18% GST; reducing or flat rate; optional prepayment that keeps the EMI and cuts
 the tenure, fields in `PREPAY`), SIP (with yearly step-up), Lumpsum, FD and RD.
 FD and RD add interest every quarter. Shows the result, a split bar, a stacked column chart per year and
 a year-by-year table. Checked against known answers: ₹30 lakh at 8.5% for 20 years
