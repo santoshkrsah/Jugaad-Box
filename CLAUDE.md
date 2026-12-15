@@ -157,7 +157,8 @@ mobile connection.
 ### Paisa-Calculator (static)
 
 `index.html` and `paisa.js`. Tabs: Loan EMI (home, vehicle, personal presets in
-`LOANS`), SIP (with yearly step-up), Lumpsum, FD and RD. FD and RD add interest
-every quarter. Shows the result, a split bar, a stacked column chart per year and
+`LOANS`; reducing or flat rate; optional prepayment that keeps the EMI and cuts
+the tenure, fields in `PREPAY`), SIP (with yearly step-up), Lumpsum, FD and RD.
+FD and RD add interest every quarter. Shows the result, a split bar, a stacked column chart per year and
 a year-by-year table. Checked against known answers: ₹30 lakh at 8.5% for 20 years
 gives an EMI of ₹26,035; ₹10,000 SIP at 12% for 10 years gives ₹23,23,391.
