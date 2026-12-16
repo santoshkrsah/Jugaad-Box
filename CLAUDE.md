@@ -21,6 +21,12 @@ mat lo, bas click karo."
   Text inside the tools' interface is English.
 - Do not build a new tool until asked. Suggesting ideas when asked is fine.
 - For other small details, use your own judgement.
+- Build locally first, show screenshots (phone and desktop, dark and light), and
+  upload only after the owner says yes. After the upload, commit and push.
+- The owner often asks how a change looks to you: give a short, honest opinion.
+- Many visitors are not technical. Keep wording simple and avoid showing the same
+  kind of number twice without saying how they differ.
+- A new visitor gets their device's dark or light setting. The owner chose this.
 - Every design must work on mobile and desktop. The home page shows at least 2
   cards per row on phones. All pages use the same wide layout (max 1280px).
 - The site stays hidden from search engines. No password on the site for now.
@@ -77,10 +83,22 @@ git clone https://github.com/santoshkrsah/Speed-Check.git
 git clone https://github.com/santoshkrsah/Paisa-Calculator.git
 ```
 
+Open the `project` folder itself in Claude Code, not one tool's folder, so that this
+file is loaded. The notes Claude saves on one PC do not travel; anything worth
+keeping goes in this file.
+
 Then restore `link-shortener/config.php`, which is **not in git**. Copy it from
 the old PC, or download `htdocs/link-shortener/config.php` with the hosting
 control panel's file manager (`config.sample.php` shows the fields). The server
 copy has its own `ADMIN_PASSWORD`, so never upload a local `config.php` over it.
+
+Last, get the two "coming soon" folders, which have no repo, from the server (after
+`config.php` is back, with `get`, `run` and `R` from Deploy below):
+
+```bash
+for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
+  for f in .htaccess favicon.svg index.html tool.json; do run -o $d/$f "$R/$d/$f"; done; done
+```
 
 ## How it fits together
 
@@ -137,12 +155,16 @@ R=ftp://ftpupload.net/tools.infy.click/htdocs
 run -T index.php "$R/index.php" && run -o /tmp/check "$R/index.php" && cmp index.php /tmp/check && echo VERIFIED
 ```
 
-If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4.
+If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4. If the host name
+does not resolve, also add `--resolve ftpupload.net:21:185.27.134.11` (the address
+that worked in December 2026).
 
 ## Checking and known behaviour
 
 - The first PC had no PHP, Node or Python. Static pages were tested with headless
   Edge; PHP pages with a static HTML preview.
+- Headless Edge can write a screenshot after the command returns. Delete the old
+  picture and wait for the new one before looking at it.
 - InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
   and it makes scripted HTTP checks of the live site fail.
 
@@ -153,6 +175,9 @@ If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4.
 the result. `/meta` there gives the provider name and IP; the IP is shown only on
 request and never saved. `USES` in `speed.js` holds the Good and Fair
 limits of each use (video, calls, Teams, VPN, gaming, files); `help.html` lists them too.
+After a test, three boxes (`#facts`) show the speed in MB every second and the time
+for a 1 GB movie. The owner tried other layouts and chose this one. A full test uses
+up to 200 MB, so check the layout with sample numbers.
 `LIMITS` in `speed.js` caps time and data; lower it when testing on a
 mobile connection.
 
