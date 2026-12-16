@@ -26,6 +26,17 @@
     #site-footer a:hover, #site-footer a:focus-visible { color:var(--brand); }
     #theme .sun, :root[data-theme="dark"] #theme .moon { display:none; }
     :root[data-theme="dark"] #theme .sun { display:block; }
+    /* Computers get a sliding switch: the round knob sits on the mode in use. Phones keep the square button. */
+    @media (min-width:701px) and (pointer:fine) {
+      #theme, #theme:hover { position:relative; width:68px; height:34px; margin:3px 0; padding:0 3px; grid-template-columns:1fr 1fr; border-radius:17px; color:var(--muted); }
+      #theme.floating { position:fixed; }
+      #theme::before { content:""; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#5b63e0; transition:transform .2s ease; }
+      :root[data-theme="dark"] #theme::before { transform:translateX(34px); }
+      #theme .sun, #theme .moon, :root[data-theme="dark"] #theme .sun, :root[data-theme="dark"] #theme .moon { display:block; position:relative; z-index:1; width:16px; height:16px; }
+      #theme .sun { order:-1; }
+      :root[data-theme="light"] #theme .sun, :root[data-theme="dark"] #theme .moon { color:#fff; }
+    }
+    @media (prefers-reduced-motion:reduce) { #theme::before { transition:none; } }
   </style>`);
 
   addEventListener('DOMContentLoaded', () => {

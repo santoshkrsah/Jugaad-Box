@@ -23,6 +23,8 @@ mat lo, bas click karo."
 - For other small details, use your own judgement.
 - Build locally first, show screenshots (phone and desktop, dark and light), and
   upload only after the owner says yes. After the upload, commit and push.
+- Put screenshots for the owner in `previews/` (ignored by git, never uploaded) and
+  give them as clickable relative links, such as `[Phone](previews/phone.png)`.
 - The owner often asks how a change looks to you: give a short, honest opinion.
 - Many visitors are not technical. Keep wording simple and avoid showing the same
   kind of number twice without saying how they differ.
@@ -116,6 +118,8 @@ for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
   under `:root[data-theme="dark"]`. Dark colours ("Graphite"): `--bg:#111113;
   --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035;`, accent text
   `#9ea8ff`, filled buttons `#5b63e0` (or `#6366f1`) with white text.
+  On computers the button is a sliding sun and moon switch; phones and touch screens
+  keep a square button (the owner asked for this).
 - `.htaccess`: sends `/shortcode` to `link-shortener/r.php`, and sets the
   `X-Robots-Tag: noindex` header. Do not add a `robots.txt` block: crawlers must
   fetch a page to see noindex.
