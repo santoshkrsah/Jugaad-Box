@@ -192,6 +192,8 @@ request and never saved. `USES` in `speed.js` holds the Good and Fair
 limits of each use (video, calls, Teams, VPN, gaming, files); `help.html` lists them too.
 `RESULTS` holds the headline, colour and line icon (Lucide) for each download speed;
 the owner prefers line icons to emoji here.
+Licence of the icons: `LICENSE-lucide.txt`, also on the server. Any borrowed code or icon
+needs its licence text in the repo.
 After a test, three boxes (`#facts`) show the speed in MB every second and the time
 for a 1 GB movie. The owner tried other layouts and chose this one. A full test uses
 up to 200 MB, so check the layout with sample numbers.
