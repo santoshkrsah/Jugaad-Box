@@ -165,6 +165,11 @@ that worked in December 2026).
   Edge; PHP pages with a static HTML preview.
 - Headless Edge can write a screenshot after the command returns. Delete the old
   picture and wait for the new one before looking at it.
+- After an update, a browser can pair a saved old page with a new script (this broke
+  Speed Check on a phone in December 2026, but not in incognito). The host
+  lets browsers keep files for 30 days; the root `.htaccess` overrides that with
+  `Cache-Control: no-cache`, so they check for new files. When a page and its script
+  change together, also raise the number in the script link (`speed.js?v=2`).
 - InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
   and it makes scripted HTTP checks of the live site fail.
 

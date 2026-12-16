@@ -14,4 +14,9 @@ RewriteRule ^([A-Za-z0-9_-]+)/?$ link-shortener/r.php?c=$1 [L,QSA]
 # Do not block crawlers in robots.txt: they must fetch a page to see this.
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
+  # Saved copies are checked with the server before use, so that after an update
+  # a browser does not pair an old page with a new script.
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
