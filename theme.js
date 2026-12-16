@@ -16,7 +16,8 @@
   document.head.insertAdjacentHTML('beforeend', `<style>
     :root { color-scheme:light; }
     :root[data-theme="dark"] { color-scheme:dark; }
-    #theme, #theme:hover { flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; }
+    #theme, #theme:hover { flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; box-shadow:0 3px 8px rgba(27,31,42,.22); }
+    :root[data-theme="dark"] #theme { background:#26272c; box-shadow:0 3px 8px rgba(0,0,0,.9); }
     #theme:hover, #theme:focus-visible { border-color:var(--brand); }
     #theme.floating { position:fixed; top:12px; right:12px; }
     /* The footer stays at the bottom of the screen on short pages, and after the content on long ones. */
@@ -28,10 +29,9 @@
     :root[data-theme="dark"] #theme .sun { display:block; }
     /* Computers get a sliding switch: the round knob sits on the mode in use. Phones keep the square button. */
     @media (min-width:701px) and (pointer:fine) {
-      #theme, #theme:hover { position:relative; width:68px; height:34px; margin:3px 0; padding:0; grid-template-columns:32px 32px; column-gap:2px; border-radius:17px; color:var(--muted); background:#fff; box-shadow:0 3px 8px rgba(27,31,42,.22); }
+      #theme, #theme:hover { position:relative; width:68px; height:34px; margin:3px 0; padding:0; grid-template-columns:32px 32px; column-gap:2px; border-radius:17px; color:var(--muted); }
       #theme.floating { position:fixed; }
       #theme::before { content:""; position:absolute; top:2px; left:2px; width:28px; height:28px; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.35); background:#5b63e0; transition:transform .2s ease; }
-      :root[data-theme="dark"] #theme { background:#26272c; box-shadow:0 3px 8px rgba(0,0,0,.9); }
       :root[data-theme="dark"] #theme::before { transform:translateX(34px); }
       #theme .sun, #theme .moon, :root[data-theme="dark"] #theme .sun, :root[data-theme="dark"] #theme .moon { display:block; position:relative; z-index:1; width:20px; height:20px; }
       #theme .sun { order:-1; }
