@@ -1,3 +1,5 @@
 # Each tool folder has its own git repo; this repo holds only the home page.
 */
 config.php
+# Pictures for the README. They are not uploaded to the server.
+!/screenshots/

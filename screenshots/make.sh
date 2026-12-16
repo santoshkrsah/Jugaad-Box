@@ -1,0 +1,68 @@
+#!/bin/bash
+# Makes the README screenshots of the home page and every tool, in light and dark mode.
+# Run from Git Bash on Windows:  bash screenshots/make.sh
+# It needs Microsoft Edge, uses sample data only, and writes light.png and dark.png
+# into the screenshots/ folder of each repo.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ROOT=$(pwd -W)
+EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+TMP_DIR=$(mktemp -d); TMP_WIN=$(cygpath -m "$TMP_DIR")
+
+field() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$2" | head -1; }
+
+# The home page is PHP, so its cards are built here from the same tool.json files.
+cards() {
+  local j d name
+  for j in */tool.json; do
+    d=${j%/*}; name=$(field name "$j")
+    if grep -q '"soon": *true' "$j"; then
+      echo "2$name|<div class=\"item soon\" data-path=\"$d/\"><div class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p><span class=\"badge\">Coming soon</span></div></div>"
+    else
+      echo "1$name|<div class=\"item\" data-path=\"$d/\"><a href=\"$d/\" class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p></a><button type=\"button\" class=\"star\">☆</button></div>"
+    fi
+  done | sort -f | cut -d'|' -f2-
+}
+
+# page FOLDER SOURCE SCRIPT: photographs SOURCE after running SCRIPT in it.
+page() {
+  local folder=$1 source=$2 mode out
+  mkdir -p "$folder/screenshots"
+  for mode in light dark; do
+    out="$folder/screenshots/$mode.png"
+    BASE="file:///$ROOT/$folder/" MODE=$mode RUN=$3 perl -0pe '
+      s|<head>|<head><base href="$ENV{BASE}"><script>localStorage.clear();localStorage.setItem("theme","$ENV{MODE}")</script>|;
+      s|</body>|<style>body.has-footer{min-height:0}</style><script>$ENV{RUN}</script></body>|' "$source" > "$TMP_DIR/page.html"
+    "$EDGE" --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files --user-data-dir="$TMP_WIN/profile" \
+      --virtual-time-budget=5000 --window-size=1280,2600 --screenshot="$TMP_WIN/$mode.png" "file:///$TMP_WIN/page.html" 2>/dev/null
+    for _ in $(seq 20); do [ -s "$TMP_DIR/$mode.png" ] && break; sleep 1; done
+    sleep 1
+    # Cut the empty space below the page.
+    powershell.exe -NoProfile -Command "
+      Add-Type -AssemblyName System.Drawing
+      \$b = [Drawing.Bitmap]::FromFile('$TMP_WIN/$mode.png'); \$y = \$b.Height - 1; \$c = \$b.GetPixel(5, \$y)
+      while (\$y -gt 0) { \$same = \$true; for (\$x = 5; \$x -lt \$b.Width; \$x += 3) { if (\$b.GetPixel(\$x, \$y) -ne \$c) { \$same = \$false; break } }; if (-not \$same) { break }; \$y-- }
+      \$h = [Math]::Min(\$b.Height, \$y + 20); \$n = \$b.Clone((New-Object Drawing.Rectangle 0, 0, \$b.Width, \$h), \$b.PixelFormat)
+      \$n.Save('$ROOT/$out'); \$b.Dispose(); \$n.Dispose(); Write-Output \"$out \$h px\""
+    mv "$TMP_DIR/$mode.png" "$TMP_DIR/$mode-used.png"
+  done
+}
+
+CARDS=$(cards) perl -0pe 's/<\?php foreach.*?endforeach; \?>/$ENV{CARDS}/s; s/<\?php if \(!\$tools\).*?endif; \?>//s; s/<\?(php|=).*?(\?>|\z)//gs' index.php > "$TMP_DIR/home.html"
+page . "$TMP_DIR/home.html" ''
+
+# The page behind the login, with made-up links.
+perl -0pe 's/<\?php if \(!is_admin\(\)\): \?>.*?<\?php else: \?>//s; s/location\.origin \+ <\?= json_encode\(\$basePath\) \?>/"https:\/\/tools.infy.click"/; s/<\?(php|=).*?(\?>|\z)//gs;
+  s|const \$ = id|window.fetch = async () => ({ status:200, ok:true, json:async () => [
+    { code:"diwali", url:"https://example.com/offers/diwali-sale-2026?utm_source=whatsapp&utm_campaign=festival", clicks:248, created:"2026-11-02T10:15:00" },
+    { code:"menu", url:"https://example.com/restaurant/menu/november/full-menu-with-prices.pdf", clicks:96, created:"2026-10-21T18:40:00" },
+    { code:"aB3xK9", url:"https://example.com/blog/how-to-make-the-perfect-cup-of-masala-chai", clicks:1, created:"2026-10-05T09:05:00" }] });\nconst \$ = id|' link-shortener/index.php > "$TMP_DIR/links.html"
+page link-shortener "$TMP_DIR/links.html" ''
+
+page QR-Code-Generator QR-Code-Generator/index.html 'const t = document.getElementById("text"); t.value = "https://tools.infy.click"; t.dispatchEvent(new Event("input", { bubbles:true }));'
+page Diff-Checker Diff-Checker/index.html 'document.getElementById("example").click();'
+page Speed-Check Speed-Check/index.html 'const r = { time:new Date("2026-12-16T18:30:00").getTime(), down:142, up:48.5, ping:14, jitter:3, provider:"Example Fiber" };
+  showHistory([r, { ...r, time:r.time - 864e5, down:137, up:46.1, ping:16 }, { ...r, time:r.time - 1728e5, down:92.4, up:38.7, ping:21 }]);
+  gauge(r.down, "Download speed"); verdict(r); for (const id of ["down", "up"]) $(id).textContent = format(r[id]);
+  $("ping").textContent = r.ping; $("jitter").textContent = r.jitter; $("provider").textContent = r.provider; $("network").hidden = false; $("start").textContent = "Test again";'
+page Paisa-Calculator Paisa-Calculator/index.html ''

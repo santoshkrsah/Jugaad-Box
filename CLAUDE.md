@@ -126,6 +126,10 @@ for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
   `X-Robots-Tag: noindex` header. Do not add a `robots.txt` block: crawlers must
   fetch a page to see noindex.
 - `README.md`: steps to add a new tool.
+- `screenshots/make.sh`: makes the light and dark README pictures of the home page and
+  every tool, with sample data only (no real links, IP or provider). Run
+  `bash screenshots/make.sh` after a visible design change and commit the new pictures
+  in each repo. Do not upload `screenshots/` to the server.
 
 ### link-shortener (PHP + MySQL)
 

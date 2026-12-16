@@ -6,6 +6,28 @@ every folder that has a `tool.json`.
 Each tool lives in its own folder with its own git repo. This repo ignores those
 folders.
 
+## Screenshots
+
+The home page on a computer. Each tool's repo has its own screenshots.
+
+**Light mode**
+
+![Jugaad Box in light mode](screenshots/light.png)
+
+**Dark mode**
+
+![Jugaad Box in dark mode](screenshots/dark.png)
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| [Diff Checker](https://github.com/santoshkrsah/Diff-Checker) | Find differences in text, images, PDF, Excel and folders |
+| [Link Shortener](https://github.com/santoshkrsah/link-shortener) | Turn a long link into a short one and count its clicks |
+| [Paisa Calculator](https://github.com/santoshkrsah/Paisa-Calculator) | Loan EMI, SIP, lumpsum, FD and RD |
+| [QR Code Generator](https://github.com/santoshkrsah/QR-Code-Generator) | QR codes for links, Wi-Fi, UPI payments and more |
+| [Speed Check](https://github.com/santoshkrsah/Speed-Check) | Internet download and upload speed |
+
 ## Add a new tool
 
 1. Create a folder, for example `my-tool/`, with its own `index.php`.
@@ -29,6 +51,9 @@ folders.
 6. Upload the folder to `htdocs/my-tool/`.
 
 7. Add a section for the tool in `help.html`, with the folder name as its `id`.
+
+8. Add the tool to `screenshots/make.sh`, run `bash screenshots/make.sh`, and show the
+   pictures in its README and in the list above.
 
 The whole site is hidden from search engines (root `.htaccess` and `theme.js`).
 Also add `<meta name="robots" content="noindex, nofollow">` to each new page.
