@@ -151,7 +151,9 @@ If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4.
 `index.html` and `speed.js`. Tests against `speed.cloudflare.com/__down` and
 `__up` (requests of 100 MB or more are refused), so the web host does not affect
 the result. `/meta` there gives the provider name and IP; the IP is shown only on
-request and never saved. `LIMITS` in `speed.js` caps time and data; lower it when testing on a
+request and never saved. `USES` in `speed.js` holds the Good and Fair
+limits of each use (video, calls, Teams, VPN, gaming, files); `help.html` lists them too.
+`LIMITS` in `speed.js` caps time and data; lower it when testing on a
 mobile connection.
 
 ### Paisa-Calculator (static)
