@@ -109,6 +109,8 @@ for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
   for a "Coming soon" card with no link, shown last), sorted by
   name, with a search box ("/" focuses it) and a star to pin favourites (saved
   in the browser). A new tool appears without editing this file.
+  Cards that open a tool have a soft shadow; "Coming soon" cards and the cards inside
+  the tools stay flat.
 - `help.html`: how to use each tool. `theme.js` adds a footer with a Help link to
   every page (not to pages with `data-no-footer` on `<html>`).
 - `404.html`: the error page, used by `.htaccess` and by unknown short links in

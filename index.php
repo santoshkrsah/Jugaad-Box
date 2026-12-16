@@ -47,6 +47,12 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; color:inherit; text-decoration:none; }
   .card:hover, .card:focus-visible { border-color:var(--brand); }
   .card { min-width:0; overflow-wrap:break-word; }
+  /* A soft shadow lifts the cards that open a tool. Coming soon cards stay flat. */
+  a.card { box-shadow:0 3px 10px rgba(27,31,42,.14); transition:transform .15s ease, box-shadow .15s ease; }
+  a.card:hover, a.card:focus-visible { transform:translateY(-2px); box-shadow:0 8px 20px rgba(27,31,42,.2); }
+  :root[data-theme="dark"] a.card { background:#1f2024; box-shadow:0 4px 12px rgba(0,0,0,.8); }
+  :root[data-theme="dark"] a.card:hover, :root[data-theme="dark"] a.card:focus-visible { box-shadow:0 8px 22px rgba(0,0,0,.95); }
+  @media (prefers-reduced-motion:reduce) { a.card { transition:none; } a.card:hover, a.card:focus-visible { transform:none; } }
   .soon .card { border-style:dashed; cursor:default; }
   .soon .card:hover { border-color:var(--line); }
   .soon .icon { opacity:.6; }
