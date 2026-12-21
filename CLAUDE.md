@@ -50,6 +50,11 @@ remove items only when the owner says so. Do not build them unasked.
 3. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
    the image edit they want (mostly social media photos and posts) and gets a
    well defined prompt.
+4. Share Karo like the LocalSend app: finds devices by itself, sends locally, works
+   without internet. A browser cannot do this, so it needs an app. Easiest form: the app on
+   one device (the laptop), the others open its address in their browser on the same
+   Wi-Fi. Look at speed at the same time: over an iPhone hotspot (laptop to Android,
+   December 2026) the website sent locally, "host to host", but only at 3.8 MB/s.
 
 Items 2 and 3 already have their folders, with a placeholder `index.html` and
 `"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
