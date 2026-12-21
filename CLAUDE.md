@@ -69,6 +69,7 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 | `Diff-Checker/` | `Diff-Checker` |
 | `Speed-Check/` | `Speed-Check` |
 | `Paisa-Calculator/` | `Paisa-Calculator` |
+| `Share-Karo/` | `Share-Karo` |
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
@@ -83,6 +84,7 @@ git clone https://github.com/santoshkrsah/QR-Code-Generator.git
 git clone https://github.com/santoshkrsah/Diff-Checker.git
 git clone https://github.com/santoshkrsah/Speed-Check.git
 git clone https://github.com/santoshkrsah/Paisa-Calculator.git
+git clone https://github.com/santoshkrsah/Share-Karo.git
 ```
 
 Open the `project` folder itself in Claude Code, not one tool's folder, so that this
@@ -210,3 +212,16 @@ the tenure, fields in `PREPAY`), SIP (with yearly step-up), Lumpsum, FD and RD.
 FD and RD add interest every quarter. Shows the result, a split bar, a stacked column chart per year and
 a year-by-year table. Checked against known answers: ₹30 lakh at 8.5% for 20 years
 gives an EMI of ₹26,035; ₹10,000 SIP at 12% for 10 years gives ₹23,23,391.
+
+### Share-Karo (PHP + MySQL for connecting only)
+
+`index.html`, `share.js`, `api.php`. Sends files and text from browser to browser
+over a WebRTC data channel; files never reach the server. Idea from LocalSend, own code
+(credit in its README). `api.php` uses `../link-shortener/config.php` and makes four
+`share_` tables in the same database. Pages ask it for news every 2 to 8 seconds and pause
+after 30 idle minutes, because InfinityFree allows about 50,000 hits a day.
+Devices with the same public IP see each other; others join by 6-digit code or QR
+(`?c=123456`, not `#`: the host's browser check drops a hash). There is no TURN server,
+so some networks cannot connect. Files over 200 MB (`BIG`) go to disk while they arrive.
+Raise `share.js?v=` when the script changes. Two pages on one PC reach only 1 to 2 MB/s,
+even without our code, so measure speed between two real devices.

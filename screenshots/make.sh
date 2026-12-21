@@ -66,3 +66,7 @@ page Speed-Check Speed-Check/index.html 'const r = { time:new Date("2026-12-16T1
   gauge(r.down, "Download speed"); verdict(r); for (const id of ["down", "up"]) $(id).textContent = format(r[id]);
   $("ping").textContent = r.ping; $("jitter").textContent = r.jitter; $("provider").textContent = r.provider; $("network").hidden = false; $("start").textContent = "Test again";'
 page Paisa-Calculator Paisa-Calculator/index.html ''
+# The QR code must show the real site, not the path of this PC.
+page Share-Karo Share-Karo/index.html 'window.URL = class extends URL { constructor(path, base) { super(path, String(base).startsWith("file:") ? "https://tools.infy.click/Share-Karo/" : base); } };
+  $("name").value = "Masala Chai"; showCode("482915"); showDevices([{ id:"a", name:"Kadak Jalebi", kind:"Android · Chrome", near:true }, { id:"b", name:"Tez Samosa", kind:"Windows · Edge", near:true }, { id:"c", name:"Desi Lassi", kind:"iPhone · Safari", near:false }]);
+  setChosen([new File([new Uint8Array(4200000)], "Goa trip.jpg"), new File([new Uint8Array(1300000)], "Tickets.pdf")]);'
