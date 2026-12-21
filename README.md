@@ -26,7 +26,7 @@ The home page on a computer. Each tool's repo has its own screenshots.
 | [Link Shortener](https://github.com/santoshkrsah/link-shortener) | Turn a long link into a short one and count its clicks |
 | [Paisa Calculator](https://github.com/santoshkrsah/Paisa-Calculator) | Loan EMI, SIP, lumpsum, FD and RD |
 | [QR Code Generator](https://github.com/santoshkrsah/QR-Code-Generator) | QR codes for links, Wi-Fi, UPI payments and more |
-| [Share Karo](https://github.com/santoshkrsah/Share-Karo) | Send files and text straight from one device to another |
+| [Share Karo](https://github.com/santoshkrsah/Share-Karo) | Send files and text from one device to another. Fast, private, no cloud. |
 | [Speed Check](https://github.com/santoshkrsah/Speed-Check) | Internet download and upload speed |
 
 ## Add a new tool
