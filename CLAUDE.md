@@ -9,8 +9,10 @@ other secrets in it.
 Small web tools at https://tools.infy.click (InfinityFree shared hosting, PHP 8 +
 MySQL, Apache). This folder maps to `htdocs/` on the server.
 
-Hosting is InfinityFree for now; the owner plans to move to a Hostinger paid plan
-later.
+Two servers (December 2026): **Hostinger** is production, for now at
+https://plush-chocolate-owl-35.hostingersite.com (the owner will buy a domain later).
+**InfinityFree** (tools.infy.click) is the test server. Each has its own database and
+its own `config.php`.
 
 Site name: **Jugaad Box**. Tagline: "Aap chai piyo, kaam hum kar denge. Tension
 mat lo, bas click karo."
@@ -23,6 +25,9 @@ mat lo, bas click karo."
 - For other small details, use your own judgement.
 - Build locally first, show screenshots (phone and desktop, dark and light), and
   upload only after the owner says yes. After the upload, commit and push.
+- Before every upload, ask: InfinityFree (test), Hostinger (production) or both? Skip
+  the question only when the owner has already named the server. After a Hostinger
+  upload, check the change on the Hostinger site too.
 - Put screenshots for the owner in `previews/` (ignored by git, never uploaded) and
   give them as clickable relative links, such as `[Phone](previews/phone.png)`.
 - The owner often asks how a change looks to you: give a short, honest opinion.
@@ -101,6 +106,13 @@ the old PC, or download `htdocs/link-shortener/config.php` with the hosting
 control panel's file manager (`config.sample.php` shows the fields). The server
 copy has its own `ADMIN_PASSWORD`, so never upload a local `config.php` over it.
 
+For Hostinger, the owner fills `hostinger/config.php` (uploaded as
+`link-shortener/config.php`, with `DB_HOST` `localhost`) and `hostinger/ftp.php`
+(`FTP_HOST`, `FTP_USER`, `FTP_PASS`). The root `.gitignore` ignores the `hostinger/`
+folder, so it never enters git; copy it from the old PC or fill it in again. Never
+upload one server's `config.php` to the other. Check these files only with lengths
+and yes/no tests: never print any part of a value.
+
 Last, get the two "coming soon" folders, which have no repo, from the server (after
 `config.php` is back, with `get`, `run` and `R` from Deploy below):
 
@@ -175,6 +187,23 @@ run -T index.php "$R/index.php" && run -o /tmp/check "$R/index.php" && cmp index
 If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4. If the host name
 does not resolve, also add `--resolve ftpupload.net:21:185.27.134.11` (the address
 that worked in December 2026).
+
+### Hostinger (production)
+
+FTPS with the values in `hostinger/ftp.php`. `FTP_HOST` is an IP address (the panel may
+show it with `ftp://` in front). Its certificate is for `*.hstgr.io`, so connect to a
+name under that domain and send the connection to the IP. The FTP login starts in the
+site folder (`public_html`), so paths start at the site root. Hostinger's own
+`default.php` placeholder is left there.
+
+```bash
+hval() { sed -nE "s/^const $1 = '([^']*)'.*/\1/p" hostinger/ftp.php; }
+H=$(hval FTP_HOST); H=${H#ftp://}; H=${H%/}; N=ftp.hstgr.io
+hrun() { printf 'user = "%s:%s"\n' "$(hval FTP_USER)" "$(hval FTP_PASS)" | curl -sS -K - -4 --connect-to "$N:21:$H:21" --ssl-reqd --connect-timeout 20 "$@"; }
+hrun --ftp-create-dirs -T index.php "ftp://$N/index.php" && hrun -o /tmp/check "ftp://$N/index.php" && cmp index.php /tmp/check && echo VERIFIED
+```
+
+Hostinger has no browser check, so scripted checks of the live site work there.
 
 ## Checking and known behaviour
 
