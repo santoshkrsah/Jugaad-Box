@@ -16,7 +16,8 @@
   document.head.insertAdjacentHTML('beforeend', `<style>
     :root { color-scheme:light; }
     :root[data-theme="dark"] { color-scheme:dark; }
-    #theme, #theme:hover { flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; box-shadow:0 3px 8px rgba(27,31,42,.22); }
+    /* Without appearance:none, Safari on iPhone may draw its own button and drop the shadow. */
+    #theme, #theme:hover { -webkit-appearance:none; appearance:none; flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; box-shadow:0 3px 8px rgba(27,31,42,.22); }
     :root[data-theme="dark"] #theme { background:#26272c; box-shadow:0 3px 8px rgba(0,0,0,.9); }
     #theme:hover, #theme:focus-visible { border-color:var(--brand); }
     #theme.floating { position:fixed; top:12px; right:12px; }

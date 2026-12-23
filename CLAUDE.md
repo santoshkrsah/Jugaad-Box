@@ -187,6 +187,8 @@ that worked in December 2026).
   lets browsers keep files for 30 days; the root `.htaccess` overrides that with
   `Cache-Control: no-cache`, so they check for new files. When a page and its script
   change together, also raise the number in the script link (`speed.js?v=2`).
+  `theme.js` is loaded with a number too (`../theme.js?v=2`): after changing it, raise the
+  number on every page that loads it, or phones keep the old copy (an iPhone in December 2026).
 - InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
   and it makes scripted HTTP checks of the live site fail.
 
