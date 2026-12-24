@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Help · Jugaad Box</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script src="theme.js?v=2"></script>
+<script src="theme.js?v=3"></script>
 <style>
   :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; }
   :root[data-theme="dark"] { --bg:#111113; --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035; --brand:#9ea8ff; }
@@ -26,6 +26,8 @@
   nav a { padding:8px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); text-decoration:none; color:var(--ink); font-size:14px; }
   nav a:hover { border-color:var(--brand); }
   section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; scroll-margin-top:12px; overflow-wrap:break-word; }
+  section { box-shadow:0 3px 10px rgba(27,31,42,.14); }
+  :root[data-theme="dark"] section { box-shadow:0 4px 12px rgba(0,0,0,.8); }
   .note { color:var(--muted); font-size:14px; }
   .scroll { overflow-x:auto; }
   table { border-collapse:collapse; font-size:14px; line-height:1.4; text-align:left; overflow-wrap:normal; }
@@ -208,7 +210,8 @@
       <li><b>Low download or upload:</b> stop other downloads, test again near the router, and compare the result with the speed of your plan.</li>
     </ul>
     <p class="note">These values are a guide. A game or video app uses its own server, so its real ping and speed can differ.</p>
-    <p class="note">For a true result, stop other downloads and videos and stay near the Wi-Fi router. A test can use up to 200 MB of data. It runs against Cloudflare's servers.</p>
+    <p class="note">For a true result, stop other downloads and videos and stay near the Wi-Fi router. A test can use up to 200 MB of data.</p>
+    <p class="note">The test runs against Cloudflare's speed servers, so Cloudflare sees your IP address, as any website you open does. Past results are saved only in this browser.</p>
   </section>
 
   <section id="Paisa-Calculator">

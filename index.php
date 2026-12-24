@@ -23,7 +23,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <meta name="robots" content="noindex, nofollow">
 <title>Jugaad Box</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script src="theme.js?v=2"></script>
+<script src="theme.js?v=3"></script>
 <style>
   :root { color-scheme:light; --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; }
   :root[data-theme="dark"] { color-scheme:dark; --bg:#111113; --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035; --brand:#9ea8ff; }
@@ -53,7 +53,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   :root[data-theme="dark"] a.card { background:#1f2024; box-shadow:0 4px 12px rgba(0,0,0,.8); }
   :root[data-theme="dark"] a.card:hover, :root[data-theme="dark"] a.card:focus-visible { box-shadow:0 8px 22px rgba(0,0,0,.95); }
   @media (prefers-reduced-motion:reduce) { a.card { transition:none; } a.card:hover, a.card:focus-visible { transform:none; } }
-  .soon .card { border-style:dashed; cursor:default; }
+  .soon .card, :root[data-theme="dark"] .soon .card { border-style:dashed; cursor:default; box-shadow:none; }
   .soon .card:hover { border-color:var(--line); }
   .soon .icon { opacity:.6; }
   .badge { display:inline-block; margin-top:10px; padding:2px 10px; border:1px solid var(--line); border-radius:99px; color:var(--brand); font-size:12px; font-weight:600; }

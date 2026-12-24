@@ -128,8 +128,9 @@ for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
   for a "Coming soon" card with no link, shown last), sorted by
   name, with a search box ("/" focuses it) and a star to pin favourites (saved
   in the browser). A new tool appears without editing this file.
-  Cards that open a tool have a soft shadow; "Coming soon" cards and the cards inside
-  the tools stay flat.
+  Cards that open a tool have a soft shadow and lift on hover; "Coming soon" cards stay
+  flat. Cards inside the tools (`.card`, `.pane`) and Help sections have the same shadow,
+  set in `theme.js` (the owner asked for this in December 2026).
 - `help.html`: how to use each tool. `theme.js` adds a footer with a Help link to
   every page (not to pages with `data-no-footer` on `<html>`).
 - `404.html`: the error page, used by `.htaccess` and by unknown short links in
@@ -140,7 +141,8 @@ for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
   --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035;`, accent text
   `#9ea8ff`, filled buttons `#5b63e0` (or `#6366f1`) with white text.
   On computers the button is a sliding sun and moon switch; phones and touch screens
-  keep a square button (the owner asked for this).
+  keep a square button (the owner asked for this). After a click the new mode's icon spins
+  in (`theme-spin`; the owner chose it from samples).
 - `.htaccess`: sends `/shortcode` to `link-shortener/r.php`, and sets the
   `X-Robots-Tag: noindex` header. Do not add a `robots.txt` block: crawlers must
   fetch a page to see noindex.
@@ -216,7 +218,7 @@ Hostinger has no browser check, so scripted checks of the live site work there.
   lets browsers keep files for 30 days; the root `.htaccess` overrides that with
   `Cache-Control: no-cache`, so they check for new files. When a page and its script
   change together, also raise the number in the script link (`speed.js?v=2`).
-  `theme.js` is loaded with a number too (`../theme.js?v=2`): after changing it, raise the
+  `theme.js` is loaded with a number too (`../theme.js?v=3`): after changing it, raise the
   number on every page that loads it, or phones keep the old copy (an iPhone in December 2026).
 - InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
   and it makes scripted HTTP checks of the live site fail.

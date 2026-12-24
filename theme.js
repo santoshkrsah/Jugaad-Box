@@ -32,13 +32,23 @@
     @media (min-width:701px) and (pointer:fine) {
       #theme, #theme:hover { position:relative; width:68px; height:34px; margin:3px 0; padding:0; grid-template-columns:32px 32px; column-gap:2px; border-radius:17px; color:var(--muted); }
       #theme.floating { position:fixed; }
-      #theme::before { content:""; position:absolute; top:2px; left:2px; width:28px; height:28px; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.35); background:#5b63e0; transition:transform .2s ease; }
+      #theme::before { content:""; position:absolute; top:2px; left:2px; width:28px; height:28px; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.35); background:#5b63e0; transition:transform .4s cubic-bezier(.22,1,.36,1); }
       :root[data-theme="dark"] #theme::before { transform:translateX(34px); }
       #theme .sun, #theme .moon, :root[data-theme="dark"] #theme .sun, :root[data-theme="dark"] #theme .moon { display:block; position:relative; z-index:1; width:20px; height:20px; }
       #theme .sun { order:-1; }
       :root[data-theme="light"] #theme .sun, :root[data-theme="dark"] #theme .moon { color:#fff; }
     }
-    @media (prefers-reduced-motion:reduce) { #theme::before { transition:none; } }
+    /* After a click the icon of the new mode spins in. On the switch only the icon under the knob spins. */
+    @keyframes theme-spin { from { transform:rotate(-150deg) scale(.3); opacity:0; } to { transform:none; opacity:1; } }
+    #theme.spin svg { animation:theme-spin .5s cubic-bezier(.22,1,.36,1); }
+    @media (min-width:701px) and (pointer:fine) {
+      #theme.spin svg { animation:none; }
+      :root[data-theme="light"] #theme.spin .sun, :root[data-theme="dark"] #theme.spin .moon { animation:theme-spin .5s cubic-bezier(.22,1,.36,1); }
+    }
+    /* Cards and panels on every page get the same soft shadow as the home page cards. */
+    .card, .pane { box-shadow:0 3px 10px rgba(27,31,42,.14); }
+    :root[data-theme="dark"] .card, :root[data-theme="dark"] .pane { box-shadow:0 4px 12px rgba(0,0,0,.8); }
+    @media (prefers-reduced-motion:reduce) { #theme::before { transition:none; } #theme.spin svg { animation:none !important; } }
   </style>`);
 
   addEventListener('DOMContentLoaded', () => {
@@ -53,6 +63,7 @@
     button.onclick = () => {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      button.classList.remove('spin'); void button.offsetWidth; button.classList.add('spin'); // restarts the spin
     };
     const slot = document.querySelector('[data-theme-slot]');
     if (!slot) button.className = 'floating';
