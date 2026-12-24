@@ -29,6 +29,7 @@
   section { box-shadow:0 3px 10px rgba(27,31,42,.14); }
   :root[data-theme="dark"] section { box-shadow:0 4px 12px rgba(0,0,0,.8); }
   .note { color:var(--muted); font-size:14px; }
+  ul.note { margin-top:20px; padding-top:12px; border-top:1px solid var(--line); } ul.note li + li { margin-top:6px; }
   .scroll { overflow-x:auto; }
   table { border-collapse:collapse; font-size:14px; line-height:1.4; text-align:left; overflow-wrap:normal; }
   th, td { padding:8px 20px 8px 0; border-top:1px solid var(--line); vertical-align:top; }
@@ -209,9 +210,11 @@
       <li><b>High ping or jitter:</b> sit near the router or use a LAN cable, and turn off your VPN. Fibre broadband usually has a lower ping than mobile data or a hotspot.</li>
       <li><b>Low download or upload:</b> stop other downloads, test again near the router, and compare the result with the speed of your plan.</li>
     </ul>
-    <p class="note">These values are a guide. A game or video app uses its own server, so its real ping and speed can differ.</p>
-    <p class="note">For a true result, stop other downloads and videos and stay near the Wi-Fi router. A test can use up to 200 MB of data.</p>
-    <p class="note">The test runs against Cloudflare's speed servers, so Cloudflare sees your IP address, as any website you open does. Past results are saved only in this browser.</p>
+    <ul class="note">
+      <li><b>Only a guide:</b> a game or video app uses its own server, so its real ping and speed can differ.</li>
+      <li><b>For a true result:</b> stop other downloads and videos and stay near the Wi-Fi router. A test can use up to 200 MB of data.</li>
+      <li><b>Privacy:</b> the test runs against Cloudflare's speed servers, so Cloudflare sees your IP address, as any website you open does. Past results are saved only in this browser.</li>
+    </ul>
   </section>
 
   <section id="Paisa-Calculator">
