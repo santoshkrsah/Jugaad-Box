@@ -261,5 +261,11 @@ after 30 idle minutes, because InfinityFree allows about 50,000 hits a day.
 Devices with the same public IP see each other; others join by 6-digit code or QR
 (`?c=123456`, not `#`: the host's browser check drops a hash). There is no TURN server,
 so some networks cannot connect. Files over 200 MB (`BIG`) go to disk while they arrive.
+A connection that cannot get through is tried again, up to `TRIES` (3), before "Not sent".
+Phones get a Scan button next to the code box: Android Chrome reads the QR itself
+(`BarcodeDetector`), other browsers load `jsQR.js` (Apache-2.0, `LICENSE-jsqr.txt`) the first time.
+On a phone hotspot, the browser on the hotspot phone uses only mobile data (browsers use just the
+default route unless the camera is allowed), so transfers to or from that phone show "Internet".
+The route tooltip shows how many local paths the browser tried; ask for it when a test goes wrong.
 Raise `share.js?v=` when the script changes. Two pages on one PC reach only 1 to 2 MB/s,
 even without our code, so measure speed between two real devices.
