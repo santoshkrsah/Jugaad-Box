@@ -264,8 +264,11 @@ so some networks cannot connect. Files over 200 MB (`BIG`) go to disk while they
 A connection that cannot get through is tried again, up to `TRIES` (3), before "Not sent".
 Phones get a Scan button next to the code box: Android Chrome reads the QR itself
 (`BarcodeDetector`), other browsers load `jsQR.js` (Apache-2.0, `LICENSE-jsqr.txt`) the first time.
-On a phone hotspot, the browser on the hotspot phone uses only mobile data (browsers use just the
-default route unless the camera is allowed), so transfers to or from that phone show "Internet".
 The route tooltip shows how many local paths the browser tried; ask for it when a test goes wrong.
+Tested on an iPhone hotspot (December 2026): PC to the iPhone itself went local (host to host),
+but PC to an Android on the same hotspot went srflx to srflx with "local paths 0 of 0": the
+browsers' hidden local names (mDNS) are not found between two hotspot clients (the iPhone, being
+the router, answers them). Both phones had joined with their own camera app. Camera permission
+may make Chrome show real local addresses; whether using Scan once fixes this is not yet tested.
 Raise `share.js?v=` when the script changes. Two pages on one PC reach only 1 to 2 MB/s,
 even without our code, so measure speed between two real devices.
