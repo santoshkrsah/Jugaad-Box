@@ -28,6 +28,7 @@ The home page on a computer. Each tool's repo has its own screenshots.
 | [QR Code Generator](https://github.com/santoshkrsah/QR-Code-Generator) | QR codes for links, Wi-Fi, UPI payments and more |
 | [Share Karo](https://github.com/santoshkrsah/Share-Karo) | Send files and text from one device to another. Fast, private, no cloud. |
 | [Speed Check](https://github.com/santoshkrsah/Speed-Check) | Internet download and upload speed |
+| [Speedometer](https://github.com/santoshkrsah/Speedometer) | Your speed with the phone's GPS, with a speed alert and HUD |
 
 ## Add a new tool
 
@@ -74,4 +75,5 @@ as an existing short link.
 | `Speed-Check/` | github.com/santoshkrsah/Speed-Check |
 | `Paisa-Calculator/` | github.com/santoshkrsah/Paisa-Calculator |
 | `Share-Karo/` | github.com/santoshkrsah/Share-Karo |
+| `Speedometer/` | github.com/santoshkrsah/Speedometer |
 | Everything else (home page, `theme.js`, root `.htaccess`) | github.com/santoshkrsah/Jugaad-Box |

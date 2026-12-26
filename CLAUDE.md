@@ -80,6 +80,7 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 | `Speed-Check/` | `Speed-Check` |
 | `Paisa-Calculator/` | `Paisa-Calculator` |
 | `Share-Karo/` | `Share-Karo` |
+| `Speedometer/` | `Speedometer` |
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
@@ -95,6 +96,7 @@ git clone https://github.com/santoshkrsah/Diff-Checker.git
 git clone https://github.com/santoshkrsah/Speed-Check.git
 git clone https://github.com/santoshkrsah/Paisa-Calculator.git
 git clone https://github.com/santoshkrsah/Share-Karo.git
+git clone https://github.com/santoshkrsah/Speedometer.git
 ```
 
 Open the `project` folder itself in Claude Code, not one tool's folder, so that this
@@ -272,3 +274,15 @@ the router, answers them). Both phones had joined with their own camera app. Cam
 may make Chrome show real local addresses; whether using Scan once fixes this is not yet tested.
 Raise `share.js?v=` when the script changes. Two pages on one PC reach only 1 to 2 MB/s,
 even without our code, so measure speed between two real devices.
+
+### Speedometer (static)
+
+`index.html` and `speedo.js`. GPS speedometer for phones: live speed in km/h, mph or knots, top
+speed, average while moving, distance, trip time, a speed alert (beep and vibration, a red mark on
+the dial) and a full-screen HUD that is mirrored for the windshield. Uses `watchPosition`; the
+location never leaves the device, and the trip and settings are kept in `localStorage`. The
+phone's own speed value is used when there is one, else the speed comes from the positions of the
+last 5 seconds. Limits (good or fair accuracy, standing still, lost signal, ignored jumps) are in
+`GPS`, units and dials in `UNITS`. Only works on `https`, so real tests happen on the server with
+a phone in a moving vehicle; locally, test with a fake `navigator.geolocation` that feeds made-up
+readings.

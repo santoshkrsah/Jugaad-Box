@@ -70,3 +70,7 @@ page Paisa-Calculator Paisa-Calculator/index.html ''
 page Share-Karo Share-Karo/index.html 'window.URL = class extends URL { constructor(path, base) { super(path, String(base).startsWith("file:") ? "https://tools.infy.click/Share-Karo/" : base); } };
   $("name").value = "Masala Chai"; showCode("482915"); showDevices([{ id:"a", name:"Kadak Jalebi", kind:"Android · Chrome", near:true }, { id:"b", name:"Tez Samosa", kind:"Windows · Edge", near:true }, { id:"c", name:"Desi Lassi", kind:"iPhone · Safari", near:false }]);
   setChosen([new File([new Uint8Array(4200000)], "Goa trip.jpg"), new File([new Uint8Array(1300000)], "Tickets.pdf")]);'
+# A sample trip: the GPS readings are made up and fed to the page.
+page Speedometer Speedometer/index.html 'GPS.lost = 1e9; let cb; Object.defineProperty(navigator, "geolocation", { value:{ watchPosition(s) { cb = s; return 1; }, clearWatch() {} } }); window.beep = () => {};
+  state.trip = { max:23.9, dist:12430, moving:980, time:0 }; state.alertOn = true; showAlert(); $("start").click(); runStart = Date.now() - 1307000;
+  for (let t = 0; t < 4; t++) cb({ timestamp:1e12 + t * 1000, coords:{ latitude:28.6 + t * 20 / 111195, longitude:77.2, accuracy:6, speed:20 } }); showTrip();'
