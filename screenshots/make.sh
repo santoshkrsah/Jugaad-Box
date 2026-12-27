@@ -10,16 +10,17 @@ EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 TMP_DIR=$(mktemp -d); TMP_WIN=$(cygpath -m "$TMP_DIR")
 
 field() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$2" | head -1; }
+cats() { sed -n 's/.*"category": *\[\(.*\)\].*/\1/p' "$1" | sed 's/", *"/|/g; s/"//g'; }
 
 # The home page is PHP, so its cards are built here from the same tool.json files.
 cards() {
-  local j d name
+  local j d name c
   for j in */tool.json; do
-    d=${j%/*}; name=$(field name "$j")
+    d=${j%/*}; name=$(field name "$j"); c=$(cats "$j")
     if grep -q '"soon": *true' "$j"; then
-      echo "2$name|<div class=\"item soon\" data-path=\"$d/\"><div class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p><span class=\"badge\">Coming soon</span></div></div>"
+      echo "2$name|<div class=\"item soon\" data-path=\"$d/\" data-cats=\"$c\"><div class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p><span class=\"badge\">Coming soon</span></div></div>"
     else
-      echo "1$name|<div class=\"item\" data-path=\"$d/\"><a href=\"$d/\" class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p></a><button type=\"button\" class=\"star\">☆</button></div>"
+      echo "1$name|<div class=\"item\" data-path=\"$d/\" data-cats=\"$c\"><a href=\"$d/\" class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p></a><button type=\"button\" class=\"star\">☆</button></div>"
     fi
   done | sort -f | cut -d'|' -f2-
 }

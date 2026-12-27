@@ -48,24 +48,22 @@ same change. Each tool has a section whose `id` is its folder name.
 Ideas put off for later. When the owner asks "parking lot?", list these. Add or
 remove items only when the owner says so. Do not build them unasked.
 
-1. Categories on the home page (All, PDF, Image, Text filter buttons). Worth it
-   once there are 8 to 10 tools.
-2. Build Screenshot to Text (`Screenshot-to-Text/`): e.g. a screenshot with a few
+1. Build Screenshot to Text (`Screenshot-to-Text/`): e.g. a screenshot with a few
    lines of text becomes text that can be copied.
-3. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
+2. Build Quick Prompt Generator (`Quick-Prompt-Generator/`): the user describes
    the image edit they want (mostly social media photos and posts) and gets a
    well defined prompt.
-4. Share Karo like the LocalSend app: finds devices by itself, sends locally, works
+3. Share Karo like the LocalSend app: finds devices by itself, sends locally, works
    without internet. A browser cannot do this, so it needs an app. Easiest form: the app on
    one device (the laptop), the others open its address in their browser on the same
    Wi-Fi. Look at speed at the same time: over an iPhone hotspot (laptop to Android,
    December 2026) the website sent locally, "host to host", but only at 3.8 MB/s.
-5. Link preview picture: now the small square icon with straight corners (`og.png`). To look at
+4. Link preview picture: now the small square icon with straight corners (`og.png`). To look at
    again: rounded corners (WhatsApp paints see-through corners white, tested December 2026, so it
    needs another way, such as a white margin around the icon), and a wide card (icon, name and one
    line, with the Jugaad Box name) instead of the small icon. Samples: `previews/og-samples.png`
    and `previews/og-round-samples.png`.
-6. Build the other coming-soon tools (the owner said yes to all, December 2026; folders and
+5. Build the other coming-soon tools (the owner said yes to all, December 2026; folders and
    cards are made). Office: PDF Toolkit (`PDF-Toolkit/`: join, split, rotate, shrink, photos to
    PDF, all in the browser; text-only PDFs hardly shrink), Salary Calculator
    (`Salary-Calculator/`: CTC to in-hand, new vs old tax regime), Time Zone Planner
@@ -79,9 +77,9 @@ remove items only when the owner says so. Do not build them unasked.
    (`Unit-Converter/`: with bigha, gaj, kattha, acre; bigha differs by state), Fuel Cost
    (`Fuel-Cost/`: mileage and trip cost).
 
-Items 2, 3 and 6 already have their folders, with a placeholder `index.html`, an `og.png` and
+Items 1, 2 and 5 already have their folders, with a placeholder `index.html`, an `og.png` and
 `"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
-owner's PC and the server (the ones from item 6 only on Hostinger so far). The owner sends the repo links when development
+owner's PC and the server (the ones from item 5 only on Hostinger so far). The owner sends the repo links when development
 starts; then run `git init` in the folder, replace the placeholder, remove
 `"soon"`, and add the tool to `help.html`.
 
@@ -151,6 +149,9 @@ for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator
   for a "Coming soon" card with no link, shown last), sorted by
   name, with a search box ("/" focuses it) and a star to pin favourites (saved
   in the browser). A new tool appears without editing this file.
+  Category buttons (All, Money, PDF & Files, Photos, Text, Internet, Daily use) come from the
+  `category` list in each `tool.json` (one or more per tool; `ORDER` in the page's script sets their
+  order, unknown names follow). One filter at a time: a button clears the search, typing goes back to All.
   Cards that open a tool have a soft shadow and lift on hover; "Coming soon" cards stay
   flat. Cards inside the tools (`.card`, `.pane`) and Help sections have the same shadow,
   set in `theme.js` (the owner asked for this in December 2026).
@@ -162,7 +163,7 @@ for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator
   Install option; no service worker, so the app needs the internet (the owner chose both, December 2026).
 - Link previews in chats: every page has an `og:` block below `<title>` (name, description, picture)
   and each folder an `og.png` (the icon, 256 x 256, square with straight corners: WhatsApp paints
-  see-through corners white), shown small (parking lot item 5). The picture addresses are absolute and use the Hostinger address: when the domain
+  see-through corners white), shown small (parking lot item 4). The picture addresses are absolute and use the Hostinger address: when the domain
   changes, replace it in every page (`grep -rl hostingersite.com`). InfinityFree's browser check stops
   the chat apps, so previews work only on Hostinger.
 - `404.html`: the error page, used by `.htaccess` and by unknown short links in

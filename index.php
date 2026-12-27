@@ -10,6 +10,7 @@ foreach (glob(__DIR__ . '/*/tool.json') ?: [] as $file) {
         'description' => (string)($info['description'] ?? ''),
         'icon'        => (string)($info['icon'] ?? '🧰'),
         'soon'        => !empty($info['soon']), // announced, not built yet: no link
+        'cats'        => array_values(array_filter(array_map('strval', (array)($info['category'] ?? [])))), // filter buttons
     ];
 }
 usort($tools, fn($a, $b) => [$a['soon'], strtolower($a['name'])] <=> [$b['soon'], strtolower($b['name'])]);
@@ -47,6 +48,14 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   h1 img { flex:none; }
   .search { display:block; width:100%; max-width:480px; margin:0 0 20px; padding:11px 14px; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px; }
   .search:focus { outline:none; border-color:var(--brand); }
+  /* Category buttons above the cards. They wrap on narrow screens. */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:-8px 0 20px; }
+  .chips[hidden] { display:none; }
+  .chip { padding:7px 14px; font:inherit; font-size:14px; font-weight:500; line-height:1.2; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:99px; cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease; }
+  .chip:hover { border-color:var(--brand); }
+  .chip:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .chip[aria-pressed="true"] { background:#4f46e5; border-color:#4f46e5; color:#fff; }
+  :root[data-theme="dark"] .chip[aria-pressed="true"] { background:#5b63e0; border-color:#5b63e0; }
   .item { position:relative; min-width:0; }
   .item[hidden] { display:none; }
   .item .card { height:100%; }
@@ -72,6 +81,8 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   .card p { color:var(--muted); font-size:14px; margin:0; }
   @media (max-width:560px) {
     main { padding:12px 12px 40px; }
+    .chips { gap:6px; margin:-10px 0 14px; }
+    .chip { padding:6px 12px; font-size:13px; }
     h1 { font-size:24px; }
     .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     .card { padding:14px; }
@@ -90,9 +101,10 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   </div>
   <p class="sub">Aap chai piyo, kaam hum kar denge. Tension mat lo, bas click karo.</p>
   <input type="search" id="search" class="search" placeholder="🔍 Search tools…" aria-label="Search tools" autocomplete="off">
+  <div class="chips" id="chips" role="group" aria-label="Categories" hidden></div>
   <div class="grid">
 <?php foreach ($tools as $t): ?>
-    <div class="item<?= $t['soon'] ? ' soon' : '' ?>" data-path="<?= e($t['path']) ?>">
+    <div class="item<?= $t['soon'] ? ' soon' : '' ?>" data-path="<?= e($t['path']) ?>" data-cats="<?= e(implode('|', $t['cats'])) ?>">
     <<?= $t['soon'] ? 'div' : 'a href="' . e($t['path']) . '"' ?> class="card">
       <div class="icon"><?php if (preg_match('/^[\w-]+\.(svg|png)$/', $t['icon'])): ?><img src="<?= e($t['path'] . $t['icon']) ?>" alt="" width="44" height="44"><?php else: ?><?= e($t['icon']) ?><?php endif; ?></div>
       <h2><?= e($t['name']) ?></h2>
@@ -140,16 +152,40 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
     star.focus(); // moving the card drops the focus
   });
 
-  // Show only the cards whose name or description has every typed word. Enter opens the first one.
+  // Category buttons, from the "category" list in each tool.json. Known ones keep this order,
+  // others follow by name. Picking one clears the search; typing a search goes back to All.
+  const ORDER = ['Money', 'PDF & Files', 'Photos', 'Text', 'Internet', 'Daily use'];
+  const chips = document.getElementById('chips');
+  const catsOf = item => (item.dataset.cats || '').split('|').filter(Boolean);
+  const found = [...new Set(items.flatMap(catsOf))];
+  const cats = [...ORDER.filter(c => found.includes(c)), ...found.filter(c => !ORDER.includes(c)).sort()];
+  let cat = '';
+  if (cats.length) {
+    for (const c of ['', ...cats]) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.cat = c; b.textContent = c || 'All';
+      chips.append(b);
+    }
+    chips.hidden = false;
+  }
+  const showCat = () => { for (const b of chips.children) b.setAttribute('aria-pressed', b.dataset.cat === cat); };
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    cat = b.dataset.cat; search.value = ''; showCat(); filter();
+  });
+
+  // Show only the cards in the picked category whose name or description has every typed word.
+  // Enter opens the first one.
   const filter = () => {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
     for (const item of items) {
       const text = item.querySelector('.card').textContent.toLowerCase();
-      item.hidden = !words.every(w => text.includes(w));
+      item.hidden = !words.every(w => text.includes(w)) || (cat !== '' && !catsOf(item).includes(cat));
     }
     document.getElementById('nomatch').hidden = !items.length || items.some(i => !i.hidden);
   };
-  search.addEventListener('input', filter);
+  search.addEventListener('input', () => { if (cat) { cat = ''; showCat(); } filter(); });
   search.addEventListener('keydown', e => {
     const first = [...grid.children].find(i => !i.hidden && !i.classList.contains('soon'));
     if (e.key === 'Enter' && search.value.trim() && first) location.href = first.querySelector('.card').href;
@@ -163,7 +199,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   });
 
   // Also on "back", when the browser may restore the typed text.
-  const refresh = () => { arrange(); filter(); };
+  const refresh = () => { arrange(); showCat(); filter(); };
   refresh();
   addEventListener('pageshow', refresh);
 </script>

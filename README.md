@@ -36,11 +36,14 @@ The home page on a computer. Each tool's repo has its own screenshots.
 2. Add `my-tool/tool.json`:
 
    ```json
-   { "name": "My Tool", "description": "What it does.", "icon": "🛠️" }
+   { "name": "My Tool", "description": "What it does.", "icon": "🛠️", "category": ["Text"] }
    ```
 
    `icon` can be an emoji or an image file in the tool folder, such as
    `favicon.svg`.
+
+   `category` lists the filter buttons the tool appears under (one or more):
+   Money, PDF & Files, Photos, Text, Internet or Daily use. A new name adds a new button.
 
    Add `"soon": true` to show a "Coming soon" card with no link.
 
