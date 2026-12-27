@@ -285,4 +285,8 @@ phone's own speed value is used when there is one, else the speed comes from the
 last 5 seconds. Limits (good or fair accuracy, standing still, lost signal, ignored jumps) are in
 `GPS`, units and dials in `UNITS`. Only works on `https`, so real tests happen on the server with
 a phone in a moving vehicle; locally, test with a fake `navigator.geolocation` that feeds made-up
-readings.
+readings. Headless Edge can fake the GPS with `Emulation.setGeolocationOverride`, but it stops
+sending after 20 to 50 positions (even on an empty page), so keep each run short. `Browser.grantPermissions`
+denies every permission it does not list, so list `wakeLockScreen` too. Phones may stop sending
+positions while you stand still: with no news for 6 seconds a slow last speed becomes 0, a fast one
+shows "–" (signal lost).
