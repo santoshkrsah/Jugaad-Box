@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>You're offline · Jugaad Box</title>
+<!-- Shown by sw.js when a page cannot load because there is no internet. It is kept on the
+     device, so it uses nothing from the server: no theme.js, no outside files. -->
+<script>
+  // Same dark or light choice as the rest of the site (theme.js saves it as "theme").
+  (() => { let t = null; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();
+</script>
+<style>
+  :root { color-scheme:light; --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --btn:#4f46e5; --arc:#c7cbd6; }
+  :root[data-theme="dark"] { color-scheme:dark; --bg:#111113; --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035; --brand:#9ea8ff; --btn:#5b63e0; --arc:#3d4048; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { width:100%; max-width:1280px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:10px; font-size:22px; font-weight:700; }
+  main { flex:1; display:flex; align-items:center; justify-content:center; padding:16px 16px 72px; }
+  .card { width:100%; max-width:440px; padding:36px 28px 32px; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:0 3px 10px rgba(27,31,42,.14); }
+  :root[data-theme="dark"] .card { background:#1f2024; box-shadow:0 4px 12px rgba(0,0,0,.8); }
+  .art { display:block; margin:0 auto 20px; }
+  h1 { font-size:24px; line-height:1.25; margin:0 0 8px; }
+  p { margin:0; color:var(--muted); }
+  .hint { margin-top:6px; font-size:14px; }
+  button { margin-top:24px; padding:11px 28px; font:inherit; font-weight:600; color:#fff; background:var(--btn); border:0; border-radius:10px; cursor:pointer; transition:filter .15s ease; }
+  button:hover { filter:brightness(1.1); }
+  button:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+  .status { margin-top:12px; font-size:14px; }
+  .status:empty { display:none; }
+  @media (max-width:560px) { header { font-size:20px; } .card { padding:28px 20px 26px; } h1 { font-size:22px; } }
+</style>
+</head>
+<body>
+<header>
+  <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="#4f46e5"/>
+    <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M32 4.5v4M17.5 10.5l3 3M46.5 10.5l-3 3M13 22h4.5M46.5 22H51"/></g>
+    <path d="M32 12a10.5 10.5 0 0 1 5.5 19.4V36h-11v-4.6A10.5 10.5 0 0 1 32 12Z" fill="#fbbf24"/>
+    <path d="M13 36l19 7-6 7-19-7zM51 36l-19 7 6 7 19-7z" fill="#c7d2fe"/>
+    <path d="M13 46l19 7 19-7v8.5L32 61l-19-6.5z" fill="#fff"/>
+  </svg>
+  Jugaad Box
+</header>
+<main>
+  <div class="card" role="status">
+    <!-- Wi-Fi arcs with a line through them (drawn for this page) -->
+    <svg class="art" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+      <circle cx="48" cy="48" r="46" fill="var(--bg)"/>
+      <g fill="none" stroke="var(--arc)" stroke-width="6" stroke-linecap="round">
+        <path d="M18 40a42 42 0 0 1 60 0"/><path d="M28 51a28 28 0 0 1 40 0"/><path d="M38 62a14 14 0 0 1 20 0"/>
+      </g>
+      <circle cx="48" cy="72" r="5" fill="var(--arc)"/>
+      <path d="M24 22l48 52" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <h1>You're offline</h1>
+    <p>Jugaad Box needs the internet. Check your Wi-Fi or mobile data.</p>
+    <p class="hint">This page opens by itself as soon as you are back online.</p>
+    <button type="button" id="retry">Try again</button>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+</main>
+<script>
+  // Reload the page the visitor wanted when the connection comes back, or on "Try again".
+  const status = document.getElementById('status');
+  document.getElementById('retry').addEventListener('click', () => {
+    if (navigator.onLine === false) { status.textContent = 'Still no internet. Try again in a moment.'; return; }
+    status.textContent = 'Trying…'; location.reload();
+  });
+  addEventListener('online', () => { status.textContent = 'Back online. Opening…'; location.reload(); });
+</script>
+</body>
+</html>

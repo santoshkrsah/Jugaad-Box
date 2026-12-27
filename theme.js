@@ -17,6 +17,9 @@
     <link rel="apple-touch-icon" href="${site}apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Jugaad Box">`);
+  // Offline page: sw.js keeps offline.html on the device and shows it when a page cannot load.
+  if ('serviceWorker' in navigator && isSecureContext)
+    addEventListener('load', () => navigator.serviceWorker.register(site + 'sw.js').catch(() => {}));
   addEventListener('storage', apply); // other open tabs follow
   device.addEventListener('change', apply);
 

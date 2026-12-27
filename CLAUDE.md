@@ -163,7 +163,11 @@ for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator
   `apple-touch-icon.png`, all in the root. `theme.js` links them on every page, the manifest with
   `crossorigin="use-credentials"`: browsers fetch it without cookies, and InfinityFree's browser check
   then answers with its own page, so Install never appeared there (fixed December 2026). Only the browser's own
-  Install option; no service worker, so the app needs the internet (the owner chose both, December 2026).
+  Install option. The app still needs the internet (the owner chose this, December 2026).
+- Offline page: `sw.js` (service worker, registered by `theme.js`) keeps only `offline.html` on the device
+  and shows it when a whole page cannot load; everything else goes to the network as before. Raise
+  `VERSION` in `sw.js` after changing `offline.html`. It checks the page it stores (InfinityFree's browser
+  check could answer instead). Shown only after one visit with internet (the owner chose it, December 2026).
 - Link previews in chats: every page has an `og:` block below `<title>` (name, description, picture)
   and each folder an `og.png` (the icon, 256 x 256, square with straight corners: WhatsApp paints
   see-through corners white), shown small (parking lot item 4). The picture addresses are absolute and use the Hostinger address: when the domain
@@ -258,7 +262,7 @@ Hostinger has no browser check, so scripted checks of the live site work there.
   lets browsers keep files for 30 days; the root `.htaccess` overrides that with
   `Cache-Control: no-cache`, so they check for new files. When a page and its script
   change together, also raise the number in the script link (`speed.js?v=2`).
-  `theme.js` is loaded with a number too (`../theme.js?v=5`): after changing it, raise the
+  `theme.js` is loaded with a number too (`../theme.js?v=6`): after changing it, raise the
   number on every page that loads it, or phones keep the old copy (an iPhone in December 2026).
 - InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
   and it makes scripted HTTP checks of the live site fail.
