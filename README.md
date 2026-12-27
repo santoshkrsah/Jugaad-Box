@@ -48,7 +48,7 @@ The home page on a computer. Each tool's repo has its own screenshots.
    Add `"soon": true` to show a "Coming soon" card with no link.
 
 
-3. For the shared dark/light button, load `<script src="../theme.js?v=4"></script>`
+3. For the shared dark/light button, load `<script src="../theme.js?v=5"></script>`
    in `<head>` (with the same number as the other pages), define dark colours under
    `:root[data-theme="dark"]`, and put `<span data-theme-slot></span>` where the button
    should appear. Give boxes the class `card` (or `pane`): `theme.js` adds the site's soft

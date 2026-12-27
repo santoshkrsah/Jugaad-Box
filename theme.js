@@ -11,7 +11,9 @@
   if (!document.querySelector('meta[name="robots"]'))
     document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">');
   // Install as an app: the browser's own Install option, which always opens the home page.
-  document.head.insertAdjacentHTML('beforeend', `<link rel="manifest" href="${site}manifest.json">
+  // use-credentials: browsers fetch the manifest without cookies, and InfinityFree's browser
+  // check then sends its own page instead of the file, so Install never appears there.
+  document.head.insertAdjacentHTML('beforeend', `<link rel="manifest" href="${site}manifest.json" crossorigin="use-credentials">
     <link rel="apple-touch-icon" href="${site}apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Jugaad Box">`);
