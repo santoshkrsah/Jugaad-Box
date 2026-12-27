@@ -163,11 +163,16 @@ for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator
   `apple-touch-icon.png`, all in the root. `theme.js` links them on every page, the manifest with
   `crossorigin="use-credentials"`: browsers fetch it without cookies, and InfinityFree's browser check
   then answers with its own page, so Install never appeared there (fixed December 2026). Only the browser's own
-  Install option. The app still needs the internet (the owner chose this, December 2026).
-- Offline page: `sw.js` (service worker, registered by `theme.js`) keeps only `offline.html` on the device
-  and shows it when a whole page cannot load; everything else goes to the network as before. Raise
-  `VERSION` in `sw.js` after changing `offline.html`. It checks the page it stores (InfinityFree's browser
-  check could answer instead). Shown only after one visit with internet (the owner chose it, December 2026).
+  Install option. Apart from Speedometer the app needs the internet (see the next point).
+- Offline page and offline Speedometer: `sw.js` (service worker, registered by `theme.js`) keeps
+  `offline.html` and the Speedometer files (its page, the scripts and icon that page names, and
+  `theme.js`) on the device, saved on the first visit to any page. With internet everything comes from
+  the server first (Speedometer copies are refreshed then); without it Speedometer opens from the copy
+  and other pages show `offline.html`, which has an Open button for Speedometer when it is kept.
+  Nothing else is stored. It never keeps an HTML answer where a script belongs, nor a page without its
+  marker (InfinityFree's browser check could answer instead). Raise `VERSION` in `sw.js` after changing
+  `offline.html` or the list. The owner chose this, December 2026. A computer's browser finds no position
+  without internet (no GPS chip), so test GPS without internet on a phone in airplane mode.
 - Link previews in chats: every page has an `og:` block below `<title>` (name, description, picture)
   and each folder an `og.png` (the icon, 256 x 256, square with straight corners: WhatsApp paints
   see-through corners white), shown small (parking lot item 4). The picture addresses are absolute and use the Hostinger address: when the domain
@@ -331,4 +336,4 @@ readings. Headless Edge can fake the GPS with `Emulation.setGeolocationOverride`
 sending after 20 to 50 positions (even on an empty page), so keep each run short. `Browser.grantPermissions`
 denies every permission it does not list, so list `wakeLockScreen` too. Phones may stop sending
 positions while you stand still: with no news for 6 seconds a slow last speed becomes 0, a fast one
-shows "–" (signal lost).
+shows "–" (signal lost). It also works without internet: see "Offline page and offline Speedometer".

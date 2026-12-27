@@ -30,6 +30,15 @@
   button:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
   .status { margin-top:12px; font-size:14px; }
   .status:empty { display:none; }
+  /* Tools that work without internet (now Speedometer), shown only when it is kept on the device */
+  .works { display:flex; align-items:center; gap:12px; margin-top:24px; padding:12px 14px; text-align:left; color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:12px; transition:border-color .15s ease; }
+  .works[hidden] { display:none; }
+  .works:hover, .works:focus-visible { border-color:var(--brand); outline:none; }
+  .works img { flex:none; }
+  .works span { flex:1; min-width:0; }
+  .works b { display:block; font-size:15px; }
+  .works small { display:block; color:var(--muted); font-size:13px; }
+  .works .go { flex:none; padding:6px 14px; color:var(--brand); font-size:14px; font-weight:600; border:1px solid var(--line); border-radius:8px; }
   @media (max-width:560px) { header { font-size:20px; } .card { padding:28px 20px 26px; } h1 { font-size:22px; } }
 </style>
 </head>
@@ -56,10 +65,15 @@
       <path d="M24 22l48 52" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
     </svg>
     <h1>You're offline</h1>
-    <p>Jugaad Box needs the internet. Check your Wi-Fi or mobile data.</p>
+    <p>Most Jugaad Box tools need the internet. Check your Wi-Fi or mobile data.</p>
     <p class="hint">This page opens by itself as soon as you are back online.</p>
     <button type="button" id="retry">Try again</button>
     <p class="status" id="status" aria-live="polite"></p>
+    <a class="works" id="works" href="/Speedometer/" hidden>
+      <img src="/Speedometer/favicon.svg" alt="" width="40" height="40">
+      <span><b>Speedometer</b><small>Works without internet. Uses your phone's GPS.</small></span>
+      <span class="go" aria-hidden="true">Open</span>
+    </a>
   </div>
 </main>
 <script>
@@ -69,6 +83,8 @@
     if (navigator.onLine === false) { status.textContent = 'Still no internet. Try again in a moment.'; return; }
     status.textContent = 'Trying…'; location.reload();
   });
+  // Show Speedometer only when sw.js has kept it on this device.
+  if (window.caches) caches.match('/Speedometer/').then(r => { if (r) document.getElementById('works').hidden = false; }).catch(() => {});
   addEventListener('online', () => { status.textContent = 'Back online. Opening…'; location.reload(); });
 </script>
 </body>
