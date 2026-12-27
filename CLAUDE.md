@@ -65,10 +65,23 @@ remove items only when the owner says so. Do not build them unasked.
    needs another way, such as a white margin around the icon), and a wide card (icon, name and one
    line, with the Jugaad Box name) instead of the small icon. Samples: `previews/og-samples.png`
    and `previews/og-round-samples.png`.
+6. Build the other coming-soon tools (the owner said yes to all, December 2026; folders and
+   cards are made). Office: PDF Toolkit (`PDF-Toolkit/`: join, split, rotate, shrink, photos to
+   PDF, all in the browser; text-only PDFs hardly shrink), Salary Calculator
+   (`Salary-Calculator/`: CTC to in-hand, new vs old tax regime), Time Zone Planner
+   (`Time-Zone-Planner/`), Date Calculator (`Date-Calculator/`: days between dates, age, notice
+   period end, working days), Text Tools (`Text-Tools/`: word count, case, clean up). Everyone:
+   Photo Resizer (`Photo-Resizer/`: under a form's KB limit, such as a 50 KB photo or a 20 KB
+   signature), Signature Maker (`Signature-Maker/`: PNG with no background), Direct Chat
+   (`Direct-Chat/`: WhatsApp a number without saving it; own icon, not WhatsApp's), Number to
+   Words (`Number-to-Words/`: lakh and crore, for cheques), Bill Splitter (`Bill-Splitter/`),
+   GST Calculator (`GST-Calculator/`: GST, discount, percentage), Unit Converter
+   (`Unit-Converter/`: with bigha, gaj, kattha, acre; bigha differs by state), Fuel Cost
+   (`Fuel-Cost/`: mileage and trip cost).
 
-Items 2 and 3 already have their folders, with a placeholder `index.html` and
+Items 2, 3 and 6 already have their folders, with a placeholder `index.html`, an `og.png` and
 `"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
-owner's PC and the server. The owner sends the repo links when development
+owner's PC and the server (the ones from item 6 only on Hostinger so far). The owner sends the repo links when development
 starts; then run `git init` in the folder, replace the placeholder, remove
 `"soon"`, and add the tool to `help.html`.
 
@@ -120,12 +133,15 @@ folder, so it never enters git; copy it from the old PC or fill it in again. Nev
 upload one server's `config.php` to the other. Check these files only with lengths
 and yes/no tests: never print any part of a value.
 
-Last, get the two "coming soon" folders, which have no repo, from the server (after
-`config.php` is back, with `get`, `run` and `R` from Deploy below):
+Last, get the "coming soon" folders, which have no repo, from Hostinger (after
+`hostinger/ftp.php` is back, with `hrun` and `N` from Deploy below). Drop a name from the
+list once that tool has its own repo:
 
 ```bash
-for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
-  for f in .htaccess favicon.svg index.html tool.json; do run -o $d/$f "$R/$d/$f"; done; done
+for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator \
+  Time-Zone-Planner Date-Calculator Text-Tools Photo-Resizer Signature-Maker Direct-Chat \
+  Number-to-Words Bill-Splitter GST-Calculator Unit-Converter Fuel-Cost; do mkdir -p $d
+  for f in .htaccess favicon.svg index.html tool.json og.png; do hrun -o $d/$f "ftp://$N/$d/$f"; done; done
 ```
 
 ## How it fits together
