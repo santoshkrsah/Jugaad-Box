@@ -329,7 +329,7 @@ speed, average while moving, distance, trip time, a speed alert (beep and vibrat
 the dial) and a full-screen HUD that is mirrored for the windshield. Uses `watchPosition`; the
 location never leaves the device, and the trip and settings are kept in `localStorage`. The
 phone's own speed value is used when there is one, else the speed comes from the positions of the
-last 5 seconds. Limits (good or fair accuracy, standing still, lost signal, ignored jumps) are in
+last 5 seconds. The big number and the arc glide on a spring and every digit is a rolling wheel (`SPRING`; the owner chose this from samples, December 2026); the alert and top speed use the real value, and the plain number is in `data-value` on `#speed` and `#hudSpeed` for tests. Headless Edge sometimes marks the page hidden or pauses animation frames, so a check of the wheels can fail there by chance (`Emulation.setFocusEmulationEnabled` helps). The number is sized to the dial (`cqw`) and is smaller from 100 (`.wide`). Limits (good or fair accuracy, standing still, lost signal, ignored jumps) are in
 `GPS`, units and dials in `UNITS`. Only works on `https`, so real tests happen on the server with
 a phone in a moving vehicle; locally, test with a fake `navigator.geolocation` that feeds made-up
 readings. Headless Edge can fake the GPS with `Emulation.setGeolocationOverride`, but it stops
