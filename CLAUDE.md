@@ -224,6 +224,10 @@ If FTP fails with "Failed EPSV attempt", add `-4` to force IPv4. If the host nam
 does not resolve, also add `--resolve ftpupload.net:21:185.27.134.11` (the address
 that worked in December 2026).
 
+InfinityFree re-encodes every uploaded PNG, so the downloaded copy never matches byte for
+byte. Compare its pixels instead (December 2026: identical, or off by 1 at see-through
+edges). The Hostinger CDN also re-encodes PNGs on the website, but its FTP copy matches.
+
 ### Hostinger (production)
 
 FTPS with the values in `hostinger/ftp.php`. `FTP_HOST` is an IP address (the panel may
