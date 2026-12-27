@@ -45,7 +45,7 @@ The home page on a computer. Each tool's repo has its own screenshots.
    Add `"soon": true` to show a "Coming soon" card with no link.
 
 
-3. For the shared dark/light button, load `<script src="../theme.js?v=3"></script>`
+3. For the shared dark/light button, load `<script src="../theme.js?v=4"></script>`
    in `<head>` (with the same number as the other pages), define dark colours under
    `:root[data-theme="dark"]`, and put `<span data-theme-slot></span>` where the button
    should appear. Give boxes the class `card` (or `pane`): `theme.js` adds the site's soft
@@ -56,7 +56,11 @@ The home page on a computer. Each tool's repo has its own screenshots.
 
 7. Add a section for the tool in `help.html`, with the folder name as its `id`.
 
-8. Add the tool to `screenshots/make.sh`, run `bash screenshots/make.sh`, and show the
+8. For the link preview in chats, copy the `og:` block below `<title>` from another tool
+   page, change the name and description (the ones in `tool.json`), and add `og.png`: the
+   tool icon (its `favicon.svg`) as a 256 x 256 PNG with see-through corners.
+
+9. Add the tool to `screenshots/make.sh`, run `bash screenshots/make.sh`, and show the
    pictures in its README and in the list above.
 
 The whole site is hidden from search engines (root `.htaccess` and `theme.js`).

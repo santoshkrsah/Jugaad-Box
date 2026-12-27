@@ -22,8 +22,18 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Jugaad Box</title>
+<!-- Link preview in chats (WhatsApp, Telegram, Teams...). The address is the live site: change it with the domain. -->
+<meta name="description" content="Small tools for everyday work. Aap chai piyo, kaam hum kar denge. Tension mat lo, bas click karo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jugaad Box">
+<meta property="og:title" content="Jugaad Box">
+<meta property="og:description" content="Small tools for everyday work. Aap chai piyo, kaam hum kar denge. Tension mat lo, bas click karo.">
+<meta property="og:image" content="https://plush-chocolate-owl-35.hostingersite.com/og.png">
+<meta property="og:image:width" content="256">
+<meta property="og:image:height" content="256">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script src="theme.js?v=3"></script>
+<script src="theme.js?v=4"></script>
 <style>
   :root { color-scheme:light; --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; }
   :root[data-theme="dark"] { color-scheme:dark; --bg:#111113; --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035; --brand:#9ea8ff; }
