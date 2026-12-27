@@ -79,7 +79,7 @@ remove items only when the owner says so. Do not build them unasked.
 
 Items 1, 2 and 5 already have their folders, with a placeholder `index.html`, an `og.png` and
 `"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
-owner's PC and the server (the ones from item 5 only on Hostinger so far). The owner sends the repo links when development
+owner's PC and the servers. The owner sends the repo links when development
 starts; then run `git init` in the folder, replace the placeholder, remove
 `"soon"`, and add the tool to `help.html`.
 
