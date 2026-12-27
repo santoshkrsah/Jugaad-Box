@@ -56,6 +56,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   .chip:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
   .chip[aria-pressed="true"] { background:#4f46e5; border-color:#4f46e5; color:#fff; }
   :root[data-theme="dark"] .chip[aria-pressed="true"] { background:#5b63e0; border-color:#5b63e0; }
+  .chip .fav { color:#f59e0b; }
   .item { position:relative; min-width:0; }
   .item[hidden] { display:none; }
   .item .card { height:100%; }
@@ -149,21 +150,26 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
     const next = list.includes(path) ? list.filter(p => p !== path) : [...list, path];
     try { localStorage.setItem('favourites', JSON.stringify(next)); } catch {}
     arrange(next);
+    if (cat === FAV) filter(); // a card taken out of Favourites leaves that view
     star.focus(); // moving the card drops the focus
   });
 
-  // Category buttons, from the "category" list in each tool.json. Known ones keep this order,
-  // others follow by name. Picking one clears the search; typing a search goes back to All.
+  // Category buttons: All, Favourites (the starred tools), then the "category" lists of the
+  // tool.json files. Known ones keep this order, others follow by name. Picking one clears the
+  // search; typing a search goes back to All.
   const ORDER = ['Money', 'PDF & Files', 'Photos', 'Text', 'Internet', 'Daily use'];
+  const FAV = '*favourites'; // not a category name
   const chips = document.getElementById('chips');
   const catsOf = item => (item.dataset.cats || '').split('|').filter(Boolean);
   const found = [...new Set(items.flatMap(catsOf))];
   const cats = [...ORDER.filter(c => found.includes(c)), ...found.filter(c => !ORDER.includes(c)).sort()];
   let cat = '';
-  if (cats.length) {
-    for (const c of ['', ...cats]) {
+  if (items.length) {
+    for (const c of ['', FAV, ...cats]) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.dataset.cat = c; b.textContent = c || 'All';
+      b.type = 'button'; b.className = 'chip'; b.dataset.cat = c;
+      if (c === FAV) b.innerHTML = '<span class="fav" aria-hidden="true">★</span> Favourites';
+      else b.textContent = c || 'All';
       chips.append(b);
     }
     chips.hidden = false;
@@ -179,11 +185,15 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   // Enter opens the first one.
   const filter = () => {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const favs = favourites();
+    const inCat = item => cat === '' || (cat === FAV ? favs.includes(item.dataset.path) : catsOf(item).includes(cat));
     for (const item of items) {
       const text = item.querySelector('.card').textContent.toLowerCase();
-      item.hidden = !words.every(w => text.includes(w)) || (cat !== '' && !catsOf(item).includes(cat));
+      item.hidden = !words.every(w => text.includes(w)) || !inCat(item);
     }
-    document.getElementById('nomatch').hidden = !items.length || items.some(i => !i.hidden);
+    const none = document.getElementById('nomatch');
+    none.textContent = cat === FAV ? 'No favourites yet. Tap ☆ on a tool to add it here.' : 'No matching tool found.';
+    none.hidden = !items.length || items.some(i => !i.hidden);
   };
   search.addEventListener('input', () => { if (cat) { cat = ''; showCat(); } filter(); });
   search.addEventListener('keydown', e => {

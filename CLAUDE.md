@@ -149,7 +149,8 @@ for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator
   for a "Coming soon" card with no link, shown last), sorted by
   name, with a search box ("/" focuses it) and a star to pin favourites (saved
   in the browser). A new tool appears without editing this file.
-  Category buttons (All, Money, PDF & Files, Photos, Text, Internet, Daily use) come from the
+  Category buttons: All, ★ Favourites (the starred tools; a short tip when there are none), then
+  Money, PDF & Files, Photos, Text, Internet, Daily use. These come from the
   `category` list in each `tool.json` (one or more per tool; `ORDER` in the page's script sets their
   order, unknown names follow). One filter at a time: a button clears the search, typing goes back to All.
   Cards that open a tool have a soft shadow and lift on hover; "Coming soon" cards stay
