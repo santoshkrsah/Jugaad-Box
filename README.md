@@ -58,7 +58,7 @@ The home page on a computer. Each tool's repo has its own screenshots.
 
 8. For the link preview in chats, copy the `og:` block below `<title>` from another tool
    page, change the name and description (the ones in `tool.json`), and add `og.png`: the
-   tool icon (its `favicon.svg`) as a 256 x 256 PNG with see-through corners.
+   tool icon (its `favicon.svg`) as a 256 x 256 PNG, square with straight corners (no see-through corners: WhatsApp paints them white).
 
 9. Add the tool to `screenshots/make.sh`, run `bash screenshots/make.sh`, and show the
    pictures in its README and in the list above.

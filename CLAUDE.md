@@ -60,6 +60,11 @@ remove items only when the owner says so. Do not build them unasked.
    one device (the laptop), the others open its address in their browser on the same
    Wi-Fi. Look at speed at the same time: over an iPhone hotspot (laptop to Android,
    December 2026) the website sent locally, "host to host", but only at 3.8 MB/s.
+5. Link preview picture: now the small square icon with straight corners (`og.png`). To look at
+   again: rounded corners (WhatsApp paints see-through corners white, tested December 2026, so it
+   needs another way, such as a white margin around the icon), and a wide card (icon, name and one
+   line, with the Jugaad Box name) instead of the small icon. Samples: `previews/og-samples.png`
+   and `previews/og-round-samples.png`.
 
 Items 2 and 3 already have their folders, with a placeholder `index.html` and
 `"soon": true` in `tool.json`. They have **no repo yet**, so they exist only on the
@@ -140,9 +145,8 @@ for d in Screenshot-to-Text Quick-Prompt-Generator; do mkdir -p $d
   `apple-touch-icon.png`, all in the root. `theme.js` links them on every page. Only the browser's own
   Install option; no service worker, so the app needs the internet (the owner chose both, December 2026).
 - Link previews in chats: every page has an `og:` block below `<title>` (name, description, picture)
-  and each folder an `og.png` (the icon, 256 x 256, rounded with see-through corners; the owner chose
-  this knowing some apps may paint the corners black), shown small (the owner chose small over a
-  wide card). The picture addresses are absolute and use the Hostinger address: when the domain
+  and each folder an `og.png` (the icon, 256 x 256, square with straight corners: WhatsApp paints
+  see-through corners white), shown small (parking lot item 5). The picture addresses are absolute and use the Hostinger address: when the domain
   changes, replace it in every page (`grep -rl hostingersite.com`). InfinityFree's browser check stops
   the chat apps, so previews work only on Hostinger.
 - `404.html`: the error page, used by `.htaccess` and by unknown short links in
