@@ -319,7 +319,7 @@ but PC to an Android on the same hotspot went srflx to srflx with "local paths 0
 browsers' hidden local names (mDNS) are not found between two hotspot clients (the iPhone, being
 the router, answers them). Both phones had joined with their own camera app. Camera permission
 may make Chrome show real local addresses; whether using Scan once fixes this is not yet tested.
-Raise `share.js?v=` when the script changes. Two pages on one PC reach only 1 to 2 MB/s,
+While files move the screen stays on (Wake Lock, asked again when the page comes back). Phones stop a page in the background, so a locked screen or another app breaks a transfer; each side tells the other (`away`/`back` messages) and a break then says why on both devices (`AWAY_GRACE`). Only an app could keep sending in the background (parking lot item 3). Raise `share.js?v=` when the script changes. Two pages on one PC reach only 1 to 2 MB/s,
 even without our code, so measure speed between two real devices.
 
 ### Speedometer (static)
