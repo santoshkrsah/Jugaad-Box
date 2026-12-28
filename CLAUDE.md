@@ -281,7 +281,7 @@ request and never saved. `USES` in `speed.js` holds the Good and Fair
 limits of each use (video, calls, Teams, VPN, gaming, files); `help.html` lists them too.
 `RESULTS` holds the headline, colour and line icon (Lucide) for each download speed;
 the owner prefers line icons to emoji here.
-Speeds from 1000 Mbps are shown in Gbps (`scaled` and `showSpeed`).
+Speeds from 1000 Mbps are shown in Gbps (`scaled` and `showSpeed`). Every changing number (dial, Download, Upload, Ping, Jitter) rolls like Speedometer's: `roller()` in `speed.js` glides on a spring (`SPRING`) with a digit wheel per place, the decimal point fixed; the needle and arc follow the dial number; a new unit (Mbps to Gbps) shows at once. Set numbers through `nums`, `showSpeed` and `gauge` (pass `true` to skip rolling, as `screenshots/make.sh` does), never `textContent`.
 Licence of the icons: `LICENSE-lucide.txt`, also on the server. Any borrowed code or icon
 needs its licence text in the repo.
 After a test, three boxes (`#facts`) show the speed in MB every second and the time

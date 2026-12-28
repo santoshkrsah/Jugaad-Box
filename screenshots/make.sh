@@ -64,8 +64,8 @@ page QR-Code-Generator QR-Code-Generator/index.html 'const t = document.getEleme
 page Diff-Checker Diff-Checker/index.html 'document.getElementById("example").click();'
 page Speed-Check Speed-Check/index.html 'const r = { time:new Date("2026-12-16T18:30:00").getTime(), down:142, up:48.5, ping:14, jitter:3, provider:"Example Fiber" };
   showHistory([r, { ...r, time:r.time - 864e5, down:137, up:46.1, ping:16 }, { ...r, time:r.time - 1728e5, down:92.4, up:38.7, ping:21 }]);
-  gauge(r.down, "Download speed"); verdict(r); for (const id of ["down", "up"]) $(id).textContent = format(r[id]);
-  $("ping").textContent = r.ping; $("jitter").textContent = r.jitter; $("provider").textContent = r.provider; $("network").hidden = false; $("start").textContent = "Test again";'
+  gauge(r.down, "Download speed", true); verdict(r); for (const id of ["down", "up"]) showSpeed(id, r[id], true);
+  nums.ping.set(r.ping, true); nums.jitter.set(r.jitter, true); $("provider").textContent = r.provider; $("network").hidden = false; $("start").textContent = "Test again";'
 page Paisa-Calculator Paisa-Calculator/index.html ''
 # The QR code must show the real site, not the path of this PC.
 page Share-Karo Share-Karo/index.html 'window.URL = class extends URL { constructor(path, base) { super(path, String(base).startsWith("file:") ? "https://tools.infy.click/Share-Karo/" : base); } };
