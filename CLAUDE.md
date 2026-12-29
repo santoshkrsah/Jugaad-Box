@@ -155,9 +155,13 @@ for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator
 
 - `index.php`: home page. Shows one card for every `*/tool.json` (`name`,
   `description`, `icon` = emoji or an image file in the tool folder, `"soon": true`
-  for a "Coming soon" card with no link, shown last), sorted by
-  name, with a search box ("/" focuses it) and a star to pin favourites (saved
-  in the browser). A new tool appears without editing this file.
+  for a "Coming soon" card with no link, shown last), with a search box
+  ("/" focuses it). A new tool appears without editing this file.
+  Order (the owner chose this, December 2026): the tools this visitor uses most come first, by the number
+  of days a tool was opened from the home page in the last 30 days, then the number of times (`uses`
+  in `localStorage`, never sent to the server). Unused ones follow in the order for a new visitor:
+  `$first` in `index.php` (repeated in `screenshots/make.sh`), then by name. Cards change places only when
+  the page opens. A star does not change the order; it only adds the tool to the ★ Favourites button.
   Category buttons: All, ★ Favourites (the starred tools; a short tip when there are none), then
   Money, PDF & Files, Photos, Text, Internet, Daily use. These come from the
   `category` list in each `tool.json` (one or more per tool; `ORDER` in the page's script sets their

@@ -13,7 +13,11 @@ foreach (glob(__DIR__ . '/*/tool.json') ?: [] as $file) {
         'cats'        => array_values(array_filter(array_map('strval', (array)($info['category'] ?? [])))), // filter buttons
     ];
 }
-usort($tools, fn($a, $b) => [$a['soon'], strtolower($a['name'])] <=> [$b['soon'], strtolower($b['name'])]);
+// Order for a new visitor: these first, then by name, coming soon last. The script below then
+// moves the tools this visitor uses most to the front.
+$first = ['QR-Code-Generator/', 'Direct-Chat/', 'Paisa-Calculator/', 'Share-Karo/'];
+$rank = fn($t) => [$t['soon'], ($i = array_search($t['path'], $first, true)) === false ? count($first) : $i, strtolower($t['name'])];
+usort($tools, fn($a, $b) => $rank($a) <=> $rank($b));
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 ?>
 <!DOCTYPE html>
@@ -128,11 +132,11 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 <script>
   const search = document.getElementById('search');
   const grid = document.querySelector('.grid');
-  const items = [...grid.children]; // in name order
+  const items = [...grid.children]; // in the order for a new visitor
 
-  // Favourite tools come first. The choice is remembered in this browser.
+  // Favourite tools have their own button. The choice is remembered in this browser.
   const favourites = () => { try { return JSON.parse(localStorage.getItem('favourites')) || []; } catch { return []; } };
-  const arrange = (list = favourites()) => {
+  const showStars = (list = favourites()) => {
     const isFavourite = item => list.includes(item.dataset.path);
     for (const item of items) {
       const star = item.querySelector('.star');
@@ -140,8 +144,39 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
       star.setAttribute('aria-pressed', isFavourite(item));
       star.textContent = isFavourite(item) ? '★' : '☆';
     }
-    grid.append(...[...items].sort((a, b) => isFavourite(b) - isFavourite(a)));
   };
+
+  // The tools this visitor uses most come first: the number of days a tool was opened from here
+  // in the last 30 days, then the number of times. Unused ones keep the order for a new visitor.
+  // Kept only in this browser: { "Speed-Check/": { "2026-12-30": 2 } }
+  const dayName = (ago = 0) => { const d = new Date(); d.setDate(d.getDate() - ago); return d.toLocaleDateString('en-CA'); }; // 2026-12-30
+  const uses = () => {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('uses')) || {}; } catch {}
+    const since = dayName(29), recent = {};
+    for (const path in saved) {
+      const days = Object.entries(saved[path] || {}).filter(([day]) => day >= since);
+      if (days.length) recent[path] = Object.fromEntries(days);
+    }
+    return recent;
+  };
+  const countUse = path => {
+    const all = uses(), today = dayName(), days = all[path] ??= {};
+    days[today] = (days[today] || 0) + 1;
+    try { localStorage.setItem('uses', JSON.stringify(all)); } catch {}
+  };
+  const arrange = () => {
+    const all = uses();
+    const score = item => { const n = Object.values(all[item.dataset.path] || {}); return [n.length, n.reduce((a, b) => a + b, 0)]; };
+    const scores = new Map(items.map(i => [i, i.classList.contains('soon') ? [0, 0] : score(i)]));
+    grid.append(...[...items].sort((a, b) => scores.get(b)[0] - scores.get(a)[0] || scores.get(b)[1] - scores.get(a)[1]));
+  };
+  // A click, Enter, or the middle button (new tab).
+  for (const type of ['click', 'auxclick']) grid.addEventListener(type, e => {
+    const card = e.target.closest('a.card');
+    if (card && e.button !== 2) countUse(card.parentElement.dataset.path);
+  });
+
   grid.addEventListener('click', e => {
     const star = e.target.closest('.star');
     if (!star) return;
@@ -149,9 +184,8 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
     const list = favourites();
     const next = list.includes(path) ? list.filter(p => p !== path) : [...list, path];
     try { localStorage.setItem('favourites', JSON.stringify(next)); } catch {}
-    arrange(next);
+    showStars(next);
     if (cat === FAV) filter(); // a card taken out of Favourites leaves that view
-    star.focus(); // moving the card drops the focus
   });
 
   // Category buttons: All, Favourites (the starred tools), then the "category" lists of the
@@ -198,7 +232,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   search.addEventListener('input', () => { if (cat) { cat = ''; showCat(); } filter(); });
   search.addEventListener('keydown', e => {
     const first = [...grid.children].find(i => !i.hidden && !i.classList.contains('soon'));
-    if (e.key === 'Enter' && search.value.trim() && first) location.href = first.querySelector('.card').href;
+    if (e.key === 'Enter' && search.value.trim() && first) first.querySelector('.card').click();
   });
 
   // "/" jumps to the search box.
@@ -208,8 +242,9 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
     search.focus();
   });
 
-  // Also on "back", when the browser may restore the typed text.
-  const refresh = () => { arrange(); showCat(); filter(); };
+  // Also on "back", when the browser may restore the typed text. Cards change places only here,
+  // never while someone looks at them.
+  const refresh = () => { showStars(); arrange(); showCat(); filter(); };
   refresh();
   addEventListener('pageshow', refresh);
 </script>

@@ -14,13 +14,15 @@ cats() { sed -n 's/.*"category": *\[\(.*\)\].*/\1/p' "$1" | sed 's/", *"/|/g; s/
 
 # The home page is PHP, so its cards are built here from the same tool.json files.
 cards() {
-  local j d name c
+  local j d name c n
   for j in */tool.json; do
     d=${j%/*}; name=$(field name "$j"); c=$(cats "$j")
     if grep -q '"soon": *true' "$j"; then
       echo "2$name|<div class=\"item soon\" data-path=\"$d/\" data-cats=\"$c\"><div class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p><span class=\"badge\">Coming soon</span></div></div>"
     else
-      echo "1$name|<div class=\"item\" data-path=\"$d/\" data-cats=\"$c\"><a href=\"$d/\" class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p></a><button type=\"button\" class=\"star\">☆</button></div>"
+      # the first four are the same as $first in index.php
+      case $d in QR-Code-Generator) n=1;; Direct-Chat) n=2;; Paisa-Calculator) n=3;; Share-Karo) n=4;; *) n=5;; esac
+      echo "1$n$name|<div class=\"item\" data-path=\"$d/\" data-cats=\"$c\"><a href=\"$d/\" class=\"card\"><div class=\"icon\"><img src=\"$d/favicon.svg\" width=\"44\" height=\"44\"></div><h2>$name</h2><p>$(field description "$j")</p></a><button type=\"button\" class=\"star\">☆</button></div>"
     fi
   done | sort -f | cut -d'|' -f2-
 }
