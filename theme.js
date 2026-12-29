@@ -32,10 +32,16 @@
     #theme:hover, #theme:focus-visible { border-color:var(--brand); }
     #theme.floating { position:fixed; top:12px; right:12px; }
     /* The footer stays at the bottom of the screen on short pages, and after the content on long ones. */
-    body.has-footer { position:relative; box-sizing:border-box; min-height:100vh; min-height:100dvh; padding-bottom:57px; }
-    #site-footer { position:absolute; left:0; right:0; bottom:0; height:57px; box-sizing:border-box; text-align:center; padding:16px; border-top:1px solid var(--line); font-size:14px; line-height:24px; }
-    #site-footer a { color:var(--muted); text-decoration:none; }
-    #site-footer a:hover, #site-footer a:focus-visible { color:var(--brand); }
+    body.has-footer { position:relative; box-sizing:border-box; min-height:100vh; min-height:100dvh; padding-bottom:74px; }
+    /* Its own blue, because some tools have a darker --brand that is hard to read as text in dark mode. */
+    #site-footer { --help:#4f46e5; } :root[data-theme="dark"] #site-footer { --help:#9ea8ff; }
+    #site-footer { position:absolute; left:0; right:0; bottom:0; height:74px; box-sizing:border-box; display:grid; place-items:center; padding:0 16px; border-top:1px solid var(--line); }
+    #site-footer a { position:relative; display:inline-flex; align-items:center; gap:8px; padding:7px 17px 7px 12px; border:1px solid var(--line); border-radius:99px; background:var(--card); color:var(--help); font-weight:600; font-size:14.5px; line-height:22px; text-decoration:none; }
+    #site-footer a:hover, #site-footer a:focus-visible, #site-footer a.seen { border-color:var(--help); }
+    /* A soft ring spreads from the Help button twice, once per visit, when it comes into view. */
+    #site-footer a::after { content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; opacity:0; }
+    #site-footer a.seen::after { animation:help-ring 1s ease-out 2; }
+    @keyframes help-ring { from { opacity:.6; box-shadow:0 0 0 0 var(--help); } to { opacity:0; box-shadow:0 0 0 15px var(--help); } }
     #theme .sun, :root[data-theme="dark"] #theme .moon { display:none; }
     :root[data-theme="dark"] #theme .sun { display:block; }
     /* Computers get a sliding switch: the round knob sits on the mode in use. Phones keep the square button. */
@@ -58,7 +64,7 @@
     /* Cards and panels on every page get the same soft shadow as the home page cards. */
     .card, .pane { box-shadow:0 3px 10px rgba(27,31,42,.14); }
     :root[data-theme="dark"] .card, :root[data-theme="dark"] .pane { box-shadow:0 4px 12px rgba(0,0,0,.8); }
-    @media (prefers-reduced-motion:reduce) { #theme::before { transition:none; } #theme.spin svg { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { #theme::before { transition:none; } #theme.spin svg, #site-footer a.seen::after { animation:none !important; } }
   </style>`);
 
   addEventListener('DOMContentLoaded', () => {
@@ -79,16 +85,25 @@
     if (!slot) button.className = 'floating';
     (slot || document.body).append(button);
 
-    // Footer with the Help link, opened at the section for the current tool.
+    // Footer with the Help button ("How to use Direct Chat"), opened at the section for the current tool.
+    // Other pages and coming soon ones (data-soon on <html>) say "How to use Jugaad Box".
     if (root.hasAttribute('data-no-footer')) return;
     const tool = location.href.startsWith(site) ? location.href.slice(site.length).split(/[/?#]/)[0] : '';
+    const isTool = tool && !tool.includes('.') && !document.title.includes(' · ') && !root.hasAttribute('data-soon');
     const footer = document.createElement('footer');
     footer.id = 'site-footer';
     const help = document.createElement('a');
-    help.href = site + 'help.html' + (tool && !tool.includes('.') ? '#' + tool : '');
-    help.textContent = 'Help';
+    help.href = site + 'help.html' + (isTool ? '#' + tool : '');
+    help.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.5-2.8 4.1M12 17.4v.01"/></svg>';
+    help.append('How to use ' + (isTool ? document.title : 'Jugaad Box'));
     footer.append(help);
     document.body.append(footer);
     document.body.classList.add('has-footer');
+    // The ring plays once, a moment after the whole button is on the screen.
+    new IntersectionObserver((seen, watch) => {
+      if (!seen.some(s => s.isIntersecting)) return;
+      watch.disconnect();
+      setTimeout(() => { help.className = 'seen'; setTimeout(() => { help.className = ''; }, 2200); }, 250);
+    }, { threshold:1 }).observe(help);
   });
 })();

@@ -169,8 +169,13 @@ for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator
   Cards that open a tool have a soft shadow and lift on hover; "Coming soon" cards stay
   flat. Cards inside the tools (`.card`, `.pane`) and Help sections have the same shadow,
   set in `theme.js` (the owner asked for this in December 2026).
-- `help.html`: how to use each tool. `theme.js` adds a footer with a Help link to
-  every page (not to pages with `data-no-footer` on `<html>`).
+- `help.html`: how to use each tool. `theme.js` adds a footer with a Help button to
+  every page (not to pages with `data-no-footer` on `<html>`): "How to use" and the page title, or "Jugaad Box" on
+  other pages and on placeholders (`data-soon` on `<html>`). A ring spreads from it twice when it comes into view
+  (name and animation chosen by the owner from samples, December 2026). Once the list at its top has scrolled away,
+  jump buttons show (the owner asked for this, December 2026): from 1490px a column with every tool's icon and name
+  beside the text and an arrow to the top; on smaller screens two round buttons in the corner (tool list, top).
+  The script makes them from the links in `<nav>` and each folder's `favicon.svg`, so a new tool needs only its link there.
 - Install as an app: `manifest.json` (start page `/`, so the installed app always opens the home page)
   and the icons `app-icon-192.png`, `app-icon-512.png`, `app-icon-maskable.png` and
   `apple-touch-icon.png`, all in the root. `theme.js` links them on every page, the manifest with
@@ -288,7 +293,7 @@ Hostinger has no browser check, so scripted checks of the live site work there.
   lets browsers keep files for 30 days; the root `.htaccess` overrides that with
   `Cache-Control: no-cache`, so they check for new files. When a page and its script
   change together, also raise the number in the script link (`speed.js?v=2`).
-  `theme.js` is loaded with a number too (`../theme.js?v=6`): after changing it, raise the
+  `theme.js` is loaded with a number too (`../theme.js?v=7`): after changing it, raise the
   number on every page that loads it, or phones keep the old copy (an iPhone in December 2026).
 - InfinityFree shows a browser check that adds `?i=1` to the URL. It is normal,
   and it makes scripted HTTP checks of the live site fail.

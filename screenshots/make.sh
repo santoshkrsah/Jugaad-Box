@@ -31,9 +31,11 @@ cards() {
 page() {
   local folder=$1 source=$2 mode out
   mkdir -p "$folder/screenshots"
+  # The copy is opened from a temporary folder, so theme.js cannot tell the tool: put its name on the Help button.
+  local named=''; [ "$folder" = . ] || named='addEventListener("DOMContentLoaded", () => { document.querySelector("#site-footer a").lastChild.data = "How to use " + document.title; });'
   for mode in light dark; do
     out="$folder/screenshots/$mode.png"
-    BASE="file:///$ROOT/$folder/" MODE=$mode RUN=$3 perl -0pe '
+    BASE="file:///$ROOT/$folder/" MODE=$mode RUN="$named$3" perl -0pe '
       s|<head>|<head><base href="$ENV{BASE}"><script>localStorage.clear();localStorage.setItem("theme","$ENV{MODE}")</script>|;
       s|</body>|<style>body.has-footer{min-height:0}</style><script>$ENV{RUN}</script></body>|' "$source" > "$TMP_DIR/page.html"
     "$EDGE" --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files --user-data-dir="$TMP_WIN/profile" \
