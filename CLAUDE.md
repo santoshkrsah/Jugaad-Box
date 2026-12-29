@@ -240,6 +240,10 @@ InfinityFree re-encodes every uploaded PNG (and WEBP: lossy, pixels off by up to
 December 2026), so the downloaded copy never matches byte for byte. MP4 files match. Compare its pixels instead (December 2026: identical, or off by 1 at see-through
 edges). The Hostinger CDN also re-encodes PNGs on the website, but its FTP copy matches.
 
+InfinityFree refuses some file names on the website though FTP accepts them: `chat.js` gave 403 and the
+page did nothing (December 2026; the same code as `direct.js` works). So after uploading a new file, also
+open the live page in headless Edge (a real browser passes the browser check) and use it.
+
 ### Hostinger (production)
 
 FTPS with the values in `hostinger/ftp.php`. `FTP_HOST` is an IP address (the panel may
@@ -307,7 +311,7 @@ gives an EMI of ₹26,035; ₹10,000 SIP at 12% for 10 years gives ₹23,23,391.
 
 ### Direct-Chat (static)
 
-`index.html` and `chat.js`. Opens `https://wa.me/<number>?text=<message>` for a number that is not
+`index.html` and `direct.js`. Opens `https://wa.me/<number>?text=<message>` for a number that is not
 in the contacts; own icon, never WhatsApp's logo or green. `read()` cleans whatever is typed or
 pasted (spaces, 0 or 00 or +91 in front, Hindi digits, a number inside a sentence, a wa.me link)
 and finds the country from a +code; `DIAL` holds the calling codes, `LENGTH` the countries with a
