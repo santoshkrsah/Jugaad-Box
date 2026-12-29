@@ -1,6 +1,6 @@
 # Jugaad Box (home page)
 
-**Live (test site):** <https://tools.infy.click/>
+**Live (test site):** <https://tools.infy.click/> · [Help](https://tools.infy.click/help.html)
 
 Home page for tools.infy.click (PHP, InfinityFree). `index.php` shows a card for
 every folder that has a `tool.json`.
@@ -22,15 +22,16 @@ The home page on a computer. Each tool's repo has its own screenshots.
 
 ## Tools
 
-| Tool | What it does |
-| --- | --- |
-| [Diff Checker](https://github.com/santoshkrsah/Diff-Checker) | Find differences in text, images, PDF, Excel and folders |
-| [Link Shortener](https://github.com/santoshkrsah/link-shortener) | Turn a long link into a short one and count its clicks |
-| [Paisa Calculator](https://github.com/santoshkrsah/Paisa-Calculator) | Loan EMI, SIP, lumpsum, FD and RD |
-| [QR Code Generator](https://github.com/santoshkrsah/QR-Code-Generator) | QR codes for links, Wi-Fi, UPI payments and more |
-| [Share Karo](https://github.com/santoshkrsah/Share-Karo) | Send files and text from one device to another. Fast, private, no cloud. |
-| [Speed Check](https://github.com/santoshkrsah/Speed-Check) | Internet download and upload speed |
-| [Speedometer](https://github.com/santoshkrsah/Speedometer) | Your speed with the phone's GPS, with a speed alert and HUD |
+| Tool | What it does | Live (test site) |
+| --- | --- | --- |
+| [Diff Checker](https://github.com/santoshkrsah/Diff-Checker) | Find differences in text, images, PDF, Excel and folders | [Open](https://tools.infy.click/Diff-Checker/) |
+| [Direct Chat](https://github.com/santoshkrsah/Direct-Chat) | Send a WhatsApp message to any number without saving it | [Open](https://tools.infy.click/Direct-Chat/) |
+| [Link Shortener](https://github.com/santoshkrsah/link-shortener) | Turn a long link into a short one and count its clicks | [Open](https://tools.infy.click/link-shortener/) |
+| [Paisa Calculator](https://github.com/santoshkrsah/Paisa-Calculator) | Loan EMI, SIP, lumpsum, FD and RD | [Open](https://tools.infy.click/Paisa-Calculator/) |
+| [QR Code Generator](https://github.com/santoshkrsah/QR-Code-Generator) | QR codes for links, Wi-Fi, UPI payments and more | [Open](https://tools.infy.click/QR-Code-Generator/) |
+| [Share Karo](https://github.com/santoshkrsah/Share-Karo) | Send files and text from one device to another. Fast, private, no cloud. | [Open](https://tools.infy.click/Share-Karo/) |
+| [Speed Check](https://github.com/santoshkrsah/Speed-Check) | Internet download and upload speed | [Open](https://tools.infy.click/Speed-Check/) |
+| [Speedometer](https://github.com/santoshkrsah/Speedometer) | Your speed with the phone's GPS, with a speed alert and HUD | [Open](https://tools.infy.click/Speedometer/) |
 
 ## Add a new tool
 
@@ -68,6 +69,9 @@ The home page on a computer. Each tool's repo has its own screenshots.
 9. Add the tool to `screenshots/make.sh`, run `bash screenshots/make.sh`, and show the
    pictures in its README and in the list above.
 
+10. Put the test site address and the Help link at the top of its README (copy the `Live (test site)`
+    line from another tool), and fill in the description and website in the About box on GitHub.
+
 The whole site is hidden from search engines (root `.htaccess` and `theme.js`).
 Also add `<meta name="robots" content="noindex, nofollow">` to each new page.
 
@@ -85,4 +89,5 @@ as an existing short link.
 | `Paisa-Calculator/` | github.com/santoshkrsah/Paisa-Calculator |
 | `Share-Karo/` | github.com/santoshkrsah/Share-Karo |
 | `Speedometer/` | github.com/santoshkrsah/Speedometer |
+| `Direct-Chat/` | github.com/santoshkrsah/Direct-Chat |
 | Everything else (home page, `theme.js`, root `.htaccess`) | github.com/santoshkrsah/Jugaad-Box |
