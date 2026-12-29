@@ -70,8 +70,7 @@ remove items only when the owner says so. Do not build them unasked.
    (`Time-Zone-Planner/`), Date Calculator (`Date-Calculator/`: days between dates, age, notice
    period end, working days), Text Tools (`Text-Tools/`: word count, case, clean up). Everyone:
    Photo Resizer (`Photo-Resizer/`: under a form's KB limit, such as a 50 KB photo or a 20 KB
-   signature), Signature Maker (`Signature-Maker/`: PNG with no background), Direct Chat
-   (`Direct-Chat/`: WhatsApp a number without saving it; own icon, not WhatsApp's), Number to
+   signature), Signature Maker (`Signature-Maker/`: PNG with no background), Number to
    Words (`Number-to-Words/`: lakh and crore, for cheques), Bill Splitter (`Bill-Splitter/`),
    GST Calculator (`GST-Calculator/`: GST, discount, percentage), Unit Converter
    (`Unit-Converter/`: with bigha, gaj, kattha, acre; bigha differs by state), Fuel Cost
@@ -97,6 +96,7 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 | `Paisa-Calculator/` | `Paisa-Calculator` |
 | `Share-Karo/` | `Share-Karo` |
 | `Speedometer/` | `Speedometer` |
+| `Direct-Chat/` | `Direct-Chat` |
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
@@ -113,6 +113,7 @@ git clone https://github.com/santoshkrsah/Speed-Check.git
 git clone https://github.com/santoshkrsah/Paisa-Calculator.git
 git clone https://github.com/santoshkrsah/Share-Karo.git
 git clone https://github.com/santoshkrsah/Speedometer.git
+git clone https://github.com/santoshkrsah/Direct-Chat.git
 ```
 
 Open the `project` folder itself in Claude Code, not one tool's folder, so that this
@@ -137,7 +138,7 @@ list once that tool has its own repo:
 
 ```bash
 for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator \
-  Time-Zone-Planner Date-Calculator Text-Tools Photo-Resizer Signature-Maker Direct-Chat \
+  Time-Zone-Planner Date-Calculator Text-Tools Photo-Resizer Signature-Maker \
   Number-to-Words Bill-Splitter GST-Calculator Unit-Converter Fuel-Cost; do mkdir -p $d
   for f in .htaccess favicon.svg index.html tool.json og.png; do hrun -o $d/$f "ftp://$N/$d/$f"; done; done
 ```
@@ -303,6 +304,16 @@ the tenure, fields in `PREPAY`), SIP (with yearly step-up), Lumpsum, FD and RD.
 FD and RD add interest every quarter. Shows the result, a split bar, a stacked column chart per year and
 a year-by-year table. Checked against known answers: ₹30 lakh at 8.5% for 20 years
 gives an EMI of ₹26,035; ₹10,000 SIP at 12% for 10 years gives ₹23,23,391.
+
+### Direct-Chat (static)
+
+`index.html` and `chat.js`. Opens `https://wa.me/<number>?text=<message>` for a number that is not
+in the contacts; own icon, never WhatsApp's logo or green. `read()` cleans whatever is typed or
+pasted (spaces, 0 or 00 or +91 in front, Hindi digits, a number inside a sentence, a wa.me link)
+and finds the country from a +code; `DIAL` holds the calling codes, `LENGTH` the countries with a
+fixed number of digits (India, US, Canada). Country names come from the browser (`Intl.DisplayNames`).
+Only the chosen country is saved (`localStorage` key `chat-country`), never a number or message.
+On a computer the chat opens in a new tab, on a phone from the same page, so no empty tab stays behind.
 
 ### Share-Karo (PHP + MySQL for connecting only)
 
