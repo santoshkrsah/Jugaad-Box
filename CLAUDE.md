@@ -100,6 +100,8 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
+Every repo shows its test site address in two places: the `Live (test site)` line at the top of its
+README, and the Website field on GitHub (`gh repo edit <owner>/<repo> --homepage <address>`).
 
 ## Set up on a new PC
 

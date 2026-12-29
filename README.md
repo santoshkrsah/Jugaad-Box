@@ -1,5 +1,7 @@
 # Jugaad Box (home page)
 
+**Live (test site):** <https://tools.infy.click/>
+
 Home page for tools.infy.click (PHP, InfinityFree). `index.php` shows a card for
 every folder that has a `tool.json`.
 
