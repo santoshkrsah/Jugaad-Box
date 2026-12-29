@@ -74,4 +74,5 @@ page Share-Karo Share-Karo/index.html 'window.URL = class extends URL { construc
 # A sample trip: the GPS readings are made up and fed to the page.
 page Speedometer Speedometer/index.html 'GPS.lost = 1e9; let cb; Object.defineProperty(navigator, "geolocation", { value:{ watchPosition(s) { cb = s; return 1; }, clearWatch() {} } }); window.beep = () => {};
   state.trip = { max:23.9, dist:12430, moving:980, time:0 }; state.alertOn = true; showAlert(); $("start").click(); runStart = Date.now() - 1307000;
-  for (let t = 0; t < 4; t++) cb({ timestamp:1e12 + t * 1000, coords:{ latitude:28.6 + t * 20 / 111195, longitude:77.2, accuracy:6, speed:20 } }); showTrip();'
+  for (let t = 0; t < 4; t++) cb({ timestamp:1e12 + t * 1000, coords:{ latitude:28.6 + t * 20 / 111195, longitude:77.2, accuracy:6, speed:20 } }); showTrip();
+  showSpeed(true); ride?.jump(20, false, true); /* no rolling wheels or ride change half way */'

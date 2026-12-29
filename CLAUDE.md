@@ -256,6 +256,10 @@ hrun --ftp-create-dirs -T index.php "ftp://$N/index.php" && hrun -o /tmp/check "
 
 Hostinger has no browser check, so scripted checks of the live site work there.
 
+### Deploy record
+
+`deploys/` (ignored by git, never uploaded, never holds `config.php`) keeps one list per server, `deploys/qa.txt` and `deploys/prod.txt`, in `sha256sum` format: the hash of every file as it was last uploaded and verified. `deploys/log.txt` has one dated line per upload (server and files). After each verified upload, replace that file's line in the server's list with `sha256sum <file>` and add the log line. To see what a server lacks, run `sha256sum -c --quiet deploys/prod.txt` (or `qa.txt`): it names the local files that differ from the last upload, so no download is needed. Files changed directly on the server are not seen, so compare with real downloads now and then. On a new PC the lists are gone: rebuild them with one full download comparison.
+
 ## Checking and known behaviour
 
 - The first PC had no PHP, Node or Python. Static pages were tested with headless
@@ -337,3 +341,5 @@ sending after 20 to 50 positions (even on an empty page), so keep each run short
 denies every permission it does not list, so list `wakeLockScreen` too. Phones may stop sending
 positions while you stand still: with no news for 6 seconds a slow last speed becomes 0, a fast one
 shows "–" (signal lost). It also works without internet: see "Offline page and offline Speedometer".
+
+The 3D ride under the dial: `ride.js` draws it with `three.js` (three.js r160, MIT, `LICENSE-three.txt`, wrapped as a plain script that sets `window.THREE`); `speedo.js` feeds it the speed with `ride?.feed(speed, walking, motion)`. A walker, bike, car, bus, train and plane, all own designs made in code. Walking is found from steps (or, without a motion sensor, a walking pace), a plane from over 250 km/h (it stays a plane until you walk); otherwise it shows the ride the person picked (Bike, Car, Bus, Train), because GPS cannot tell those apart. A change must hold 2 seconds (5 for a plane), so one missed step or GPS jump does not flip it. A finger drag turns the model, a double tap brings it back. It stops drawing while it is off the screen, under the HUD or switched off (`hold`). For a plane's real speed, the phone's own speed value counts up to `GPS.fastest` (350 m/s); positions alone still stop at `GPS.jump`. Raise `ride.js?v=` when the script changes. A more lifelike person made in Blender (videos from 8 angles) was tried locally in December 2026 and is not on the site.
