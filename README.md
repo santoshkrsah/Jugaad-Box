@@ -70,7 +70,7 @@ The home page on a computer. Each tool's repo has its own screenshots.
    pictures in its README and in the list above.
 
 10. Put the test site address and the Help link at the top of its README (copy the `Live (test site)`
-    line from another tool), and fill in the description and website in the About box on GitHub.
+    line from another tool), and fill in the description, website and topics in the About box on GitHub.
 
 The whole site is hidden from search engines (root `.htaccess` and `theme.js`).
 Also add `<meta name="robots" content="noindex, nofollow">` to each new page.

@@ -108,6 +108,7 @@ For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
 Every repo shows its test site address in two places: the `Live (test site)` line at the top of its
 README, and the Website field on GitHub (`gh repo edit <owner>/<repo> --homepage <address>`).
+Each repo also has 6 or 7 fitting topics (`--add-topic`; the owner asked for them, December 2026).
 
 ## Set up on a new PC
 
