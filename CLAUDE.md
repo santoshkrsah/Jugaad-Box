@@ -364,6 +364,10 @@ Eight tabs (`?tab=` opens one; the owner asked for all of them, December 2026): 
   Apache-2.0, `LICENSE-tesseract.txt`). Table lines spoil whole-page OCR, so `gridOf()` finds the ruled cells and reads each
   one (numbers with a digit whitelist); without lines it reads the page and places numbers by position. `interpret()` maps
   labels to parts (`PARTS`) and checks the parts against the CTC in the picture. Both test letters read exactly, in 1 to 4 s.
+  Phones also get **Take a photo** (an input with `capture="environment"`: the phone's own camera app, so tap to focus,
+  lenses and zoom work; the owner asked for this, December 2026). `tiltOf()` straightens a photo up to 6 degrees, and `cut()`
+  stretches each cell's light and dark and removes table-line leftovers only when they run nearly the full cell (at 50% it
+  erased the stems of B and P). Tested with photo-like copies of both letters (bigger, blurred, shaded, JPEG, up to 4 degrees).
 - **CTC for an in-hand** (`ctcFor()`, a binary search over `salary()`), **Gratuity** (`gratuityOf()`: 15/26 × years, a part
   year over 6 months counts; 5 years, or 1 on a fixed-term contract; wages at least half the gross; ₹20 lakh cap; the tax-free
   part on basic only), **Leaving a job** (`settlementOf()`: days' pay, leave encashment, gratuity, bonus, minus notice
