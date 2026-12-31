@@ -71,6 +71,7 @@ page Speed-Check Speed-Check/index.html 'const r = { time:new Date("2026-12-16T1
   gauge(r.down, "Download speed", true); verdict(r); for (const id of ["down", "up"]) showSpeed(id, r[id], true);
   nums.ping.set(r.ping, true); nums.jitter.set(r.jitter, true); $("provider").textContent = r.provider; $("network").hidden = false; $("start").textContent = "Test again";'
 page Paisa-Calculator Paisa-Calculator/index.html ''
+page Salary-Calculator Salary-Calculator/index.html ''
 page Direct-Chat Direct-Chat/index.html 'number.value = "98765 43210"; text.value = "Hi, is the study table still available? I can pick it up today."; tidy();'
 # The QR code must show the real site, not the path of this PC.
 page Share-Karo Share-Karo/index.html 'window.URL = class extends URL { constructor(path, base) { super(path, String(base).startsWith("file:") ? "https://tools.infy.click/Share-Karo/" : base); } };

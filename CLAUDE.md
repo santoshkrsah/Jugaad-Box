@@ -65,8 +65,7 @@ remove items only when the owner says so. Do not build them unasked.
    and `previews/og-round-samples.png`.
 5. Build the other coming-soon tools (the owner said yes to all, December 2026; folders and
    cards are made). Office: PDF Toolkit (`PDF-Toolkit/`: join, split, rotate, shrink, photos to
-   PDF, all in the browser; text-only PDFs hardly shrink), Salary Calculator
-   (`Salary-Calculator/`: CTC to in-hand, new vs old tax regime), Time Zone Planner
+   PDF, all in the browser; text-only PDFs hardly shrink), Time Zone Planner
    (`Time-Zone-Planner/`), Date Calculator (`Date-Calculator/`: days between dates, age, notice
    period end, working days), Text Tools (`Text-Tools/`: word count, case, clean up). Everyone:
    Photo Resizer (`Photo-Resizer/`: under a form's KB limit, such as a 50 KB photo or a 20 KB
@@ -103,6 +102,7 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 | `Share-Karo/` | `Share-Karo` |
 | `Speedometer/` | `Speedometer` |
 | `Direct-Chat/` | `Direct-Chat` |
+| `Salary-Calculator/` | `Salary-Calculator` |
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
@@ -123,6 +123,7 @@ git clone https://github.com/santoshkrsah/Paisa-Calculator.git
 git clone https://github.com/santoshkrsah/Share-Karo.git
 git clone https://github.com/santoshkrsah/Speedometer.git
 git clone https://github.com/santoshkrsah/Direct-Chat.git
+git clone https://github.com/santoshkrsah/Salary-Calculator.git
 ```
 
 Open the `project` folder itself in Claude Code, not one tool's folder, so that this
@@ -146,7 +147,7 @@ Last, get the "coming soon" folders, which have no repo, from Hostinger (after
 list once that tool has its own repo:
 
 ```bash
-for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit Salary-Calculator \
+for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit \
   Time-Zone-Planner Date-Calculator Text-Tools Photo-Resizer Signature-Maker \
   Number-to-Words Bill-Splitter GST-Calculator Unit-Converter Fuel-Cost; do mkdir -p $d
   for f in .htaccess favicon.svg index.html tool.json og.png; do hrun -o $d/$f "ftp://$N/$d/$f"; done; done
@@ -336,6 +337,39 @@ and finds the country from a +code; `DIAL` holds the calling codes, `LENGTH` the
 fixed number of digits (India, US, Canada). Country names come from the browser (`Intl.DisplayNames`).
 Only the chosen country is saved (`localStorage` key `chat-country`), never a number or message.
 On a computer the chat opens in a new tab, on a phone from the same page, so no empty tab stays behind.
+
+### Salary-Calculator (static)
+
+`index.html` and `salary.js`. CTC to in-hand pay every month, and the tax in the new and the old regime side
+by side; the one with less tax is marked Better, and a click on either box shows that regime in the rest of the page.
+`TAX` holds the rules of tax year 2026-27 (Budget 2026 kept the 2025 slabs: new regime from ₹4 lakh, ₹75,000
+standard deduction, no tax up to ₹12 lakh taxable with marginal relief; old regime ₹2.5/3/5 lakh free by age, ₹50,000,
+rebate up to ₹5 lakh; 4% cess; surcharge with its relief, capped at 25% in the new regime). Check them after every
+Budget. `salary()` splits the CTC: basic is a part of it (50% to start with, since the labour codes of November 2025
+count at least half of the pay for PF and gratuity), PF 12% of basic or ₹1,800 a month, gratuity 4.81% of basic, HRA 50%
+of basic in the 8 metro cities (Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad, from 2026-27)
+or 40%, the rest special allowance. The old regime takes HRA exemption, professional tax, 80C (with the employee PF),
+80D, 80CCD(1B) and home loan interest. Checked against known answers (new regime ₹16 lakh taxable: ₹1,24,800; old
+₹10 lakh: ₹1,17,000; ₹50.1 lakh shows the surcharge relief). Values stay in `localStorage` (key `salary`).
+
+Eight tabs (`?tab=` opens one; the owner asked for all of them, December 2026): `pay` (the above), `hike`, `offers`,
+`ctc`, `gratuity`, `exit`, `pf`, `leave`. The pure functions sit above the page code and are exported for Node tests.
+- **Salary hike** and **Compare offers** share one view (`hikeView`); each keeps its own numbers (`v.sets`, swapped in
+  `showTab`). Only the CTC (split with the first tab's options) or every part of a letter (`hikeSide()`: basic, allowances,
+  fixed bonus, performance bonus, company's PF, gratuity, other benefits, every month; your PF = the company's). Shows the
+  hike, CTC/fixed/in-hand before and after, and where the raise goes (in hand, tax, PF and gratuity, performance bonus).
+  Checked with two real letters: 10.73% (+₹2,749 in hand) and 1.73% (in-hand unchanged, all to PF and gratuity).
+- **Read from a picture** (`read.js`, loaded on the first use): Tesseract OCR in the browser, nothing is sent anywhere. Files
+  in `lib/` (tesseract.js 7.0.0, core 6.1.2 SIMD and plain LSTM builds, `eng.traineddata.gz` 4.0.0_best_int; about 7 MB;
+  Apache-2.0, `LICENSE-tesseract.txt`). Table lines spoil whole-page OCR, so `gridOf()` finds the ruled cells and reads each
+  one (numbers with a digit whitelist); without lines it reads the page and places numbers by position. `interpret()` maps
+  labels to parts (`PARTS`) and checks the parts against the CTC in the picture. Both test letters read exactly, in 1 to 4 s.
+- **CTC for an in-hand** (`ctcFor()`, a binary search over `salary()`), **Gratuity** (`gratuityOf()`: 15/26 × years, a part
+  year over 6 months counts; 5 years, or 1 on a fixed-term contract; wages at least half the gross; ₹20 lakh cap; the tax-free
+  part on basic only), **Leaving a job** (`settlementOf()`: days' pay, leave encashment, gratuity, bonus, minus notice
+  recovery), **PF at retirement** (`pfAt()`: EPS takes 8.33% of basic up to ₹15,000, at most ₹1,250; interest on the monthly
+  balance, added yearly; 8.25% for 2025-26; EPS pension 15,000 × service / 70 from 10 years) and **Leave and overtime**
+  (`dayPayOf()`: salary ÷ 30, 26, 31 or 28 days; overtime twice the wages). Their money boxes start from the first tab's split.
 
 ### Share-Karo (PHP + MySQL for connecting only)
 
