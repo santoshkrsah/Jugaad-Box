@@ -103,6 +103,7 @@ Each folder is its own git repo. Commit and push a change in the repo that owns 
 | `Speedometer/` | `Speedometer` |
 | `Direct-Chat/` | `Direct-Chat` |
 | `Salary-Calculator/` | `Salary-Calculator` |
+| `Fuel-Cost/` | `Fuel-Cost` |
 
 For a new tool, the owner creates the empty repo and sends the link. The root
 `.gitignore` ignores all folders (`*/`), so tools never enter the home repo.
@@ -124,6 +125,7 @@ git clone https://github.com/santoshkrsah/Share-Karo.git
 git clone https://github.com/santoshkrsah/Speedometer.git
 git clone https://github.com/santoshkrsah/Direct-Chat.git
 git clone https://github.com/santoshkrsah/Salary-Calculator.git
+git clone https://github.com/santoshkrsah/Fuel-Cost.git
 ```
 
 Open the `project` folder itself in Claude Code, not one tool's folder, so that this
@@ -149,7 +151,7 @@ list once that tool has its own repo:
 ```bash
 for d in Screenshot-to-Text Quick-Prompt-Generator PDF-Toolkit \
   Time-Zone-Planner Date-Calculator Text-Tools Photo-Resizer Signature-Maker \
-  Number-to-Words Bill-Splitter GST-Calculator Unit-Converter Fuel-Cost; do mkdir -p $d
+  Number-to-Words Bill-Splitter GST-Calculator Unit-Converter; do mkdir -p $d
   for f in .htaccess favicon.svg index.html tool.json og.png; do hrun -o $d/$f "ftp://$N/$d/$f"; done; done
 ```
 
@@ -389,6 +391,20 @@ Eight tabs (`?tab=` opens one; the owner asked for all of them, December 2026): 
   recovery), **PF at retirement** (`pfAt()`: EPS takes 8.33% of basic up to ₹15,000, at most ₹1,250; interest on the monthly
   balance, added yearly; 8.25% for 2025-26; EPS pension 15,000 × service / 70 from 10 years) and **Leave and overtime**
   (`dayPayOf()`: salary ÷ 30, 26, 31 or 28 days; overtime twice the wages). Their money boxes start from the first tab's split.
+
+### Fuel-Cost (static)
+
+`index.html` and `fuel.js`. Saved vehicles (name, type, fuel: petrol, diesel, CNG or electric, mileage, tank) at the top, with the
+city's fuel rates, and four tabs (`?tab=` opens one): `trip` (distance, there and back, toll, parking, people sharing), `log`
+(fill-ups per vehicle; the real mileage tank to tank, money each month, backup file to move them to another device), `quick`
+(rupees to litres and back, range of what is left, how much to fill for a trip) and `compare` (cost a km, month and year of
+each fuel, and how long the monthly saving takes to pay back a dearer diesel, CNG or electric model). The owner chose these,
+January 2027. Petrol and diesel rates come from OpenFuel (`raw.githubusercontent.com/SHN2004/OpenFuel/main/prices.json`, about
+700 districts, taken daily from businesstoday.in; a hobby project that may stop, so the page keeps the last rates, shows their date
+and lets the person type their own; cached in `fuel-prices` for 6 hours). The whole list is fetched, so the city is not sent.
+CNG and electricity rates are typed by the person. `ALIASES` maps names like Bengaluru to the list's Bangalore. The sums
+(`tripOf`, `logOf`, `monthsOf`, `compareOf`, `citiesOf`) are exported for Node tests. Everything else stays in `localStorage`
+(key `fuel`).
 
 ### Share-Karo (PHP + MySQL for connecting only)
 

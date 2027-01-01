@@ -72,6 +72,11 @@ page Speed-Check Speed-Check/index.html 'const r = { time:new Date("2026-12-16T1
   nums.ping.set(r.ping, true); nums.jitter.set(r.jitter, true); $("provider").textContent = r.provider; $("network").hidden = false; $("start").textContent = "Test again";'
 page Paisa-Calculator Paisa-Calculator/index.html ''
 page Salary-Calculator Salary-Calculator/index.html ''
+# Made-up vehicles; the rate list is a one-city sample (the real one may arrive and replace its rates).
+page Fuel-Cost Fuel-Cost/index.html 'const P = fuelPage; P.loadCities({ last_updated_ist:"2027-01-01T06:00:00+05:30", petrol:[{ city:"Patna", state:"Bihar", price:113.59 }], diesel:[{ city:"Patna", state:"Bihar", price:99.36 }] });
+  const pl = document.getElementById("place"); pl.value = "Patna, Bihar"; pl.dispatchEvent(new Event("change"));
+  P.v.vehicles[0].name = "Swift"; P.v.vehicles.push({ id:"bk1", name:"Splendor", kind:"bike", fuel:"petrol", eff:60, tank:10 });
+  P.v.trip = { km:180, round:true, toll:340, parking:60, people:3 }; P.showVehicles(); P.fillNumbers(); P.showTab("trip");'
 page Direct-Chat Direct-Chat/index.html 'number.value = "98765 43210"; text.value = "Hi, is the study table still available? I can pick it up today."; tidy();'
 # The QR code must show the real site, not the path of this PC.
 page Share-Karo Share-Karo/index.html 'window.URL = class extends URL { constructor(path, base) { super(path, String(base).startsWith("file:") ? "https://tools.infy.click/Share-Karo/" : base); } };
