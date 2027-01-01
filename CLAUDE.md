@@ -72,8 +72,7 @@ remove items only when the owner says so. Do not build them unasked.
    signature), Signature Maker (`Signature-Maker/`: PNG with no background), Number to
    Words (`Number-to-Words/`: lakh and crore, for cheques), Bill Splitter (`Bill-Splitter/`),
    GST Calculator (`GST-Calculator/`: GST, discount, percentage), Unit Converter
-   (`Unit-Converter/`: with bigha, gaj, kattha, acre; bigha differs by state), Fuel Cost
-   (`Fuel-Cost/`: mileage and trip cost).
+   (`Unit-Converter/`: with bigha, gaj, kattha, acre; bigha differs by state).
 6. Speedometer: a moving floor for the video wala aadmi. Today he walks in place before a plain
    backdrop, while the code wala aadmi has dots that slide back under his feet. Plan: a floor of
    soft dots in the Blender scene that moves with the walk and loops without a jump; then render
