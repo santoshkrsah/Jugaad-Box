@@ -284,6 +284,21 @@ Hostinger has no browser check, so scripted checks of the live site work there.
 
 `deploys/` (ignored by git, never uploaded, never holds `config.php`) keeps one list per server, `deploys/qa.txt` and `deploys/prod.txt`, in `sha256sum` format: the hash of every file as it was last uploaded and verified. `deploys/log.txt` has one dated line per upload (server and files). After each verified upload, replace that file's line in the server's list with `sha256sum <file> | sed 's/ \*/  /'` (Git Bash marks binary mode with `*`; keep two spaces, so a line can be found by `grep -vF "  <file>"`) and add the log line. To see what a server lacks, run `sha256sum -c --quiet deploys/prod.txt` (or `qa.txt`): it names the local files that differ from the last upload, so no download is needed. New files are not in a list yet: `diff <(cut -c67- deploys/qa.txt | sort) <(cut -c67- deploys/prod.txt | sort)` shows files one server has and the other lacks. Files changed directly on the server are not seen, so compare with real downloads now and then. On a new PC the lists are gone: rebuild them with one full download comparison.
 
+### Versions for rolling back
+
+Every deploy is a tagged version in git, so an older one can be put back (the owner asked for this, January 2027):
+
+1. Before the upload, commit the changed files in each repo they belong to.
+2. After every file is verified, tag that commit in each repo touched: `qa-YYYY-MM-DD` or `prod-YYYY-MM-DD`
+   (`-2`, `-3` for a later upload the same day), then push the commits and the tags (`git push && git push origin <tag>`).
+3. The `deploys/log.txt` line names each repo with its commit, such as `Share-Karo@a018f51`.
+
+The newest `qa-*` or `prod-*` tag of a repo is what that server has: `git tag -l 'prod-*' --sort=-creatordate | head -1`.
+The first tags, `qa-2026-12-31` and `prod-2026-12-31`, mark in every repo what both servers had before this started.
+To roll back: take the files from the tag (`git checkout <tag> -- <files>`), upload them as a normal deploy (record and tag
+it), then bring the files back to the newest commit (`git checkout HEAD -- <files>`) or fix forward. Files outside git
+(`config.php`, `hostinger/`, the coming-soon folders) have no versions.
+
 ## Checking and known behaviour
 
 - The first PC had no PHP, Node or Python. Static pages were tested with headless
@@ -388,7 +403,15 @@ so some networks cannot connect. Files over 200 MB (`BIG`) go to disk while they
 A connection that cannot get through is tried again, up to `TRIES` (3), before "Not sent".
 Phones get a Scan button next to the code box: Android Chrome reads the QR itself
 (`BarcodeDetector`), other browsers load `jsQR.js` (Apache-2.0, `LICENSE-jsqr.txt`) the first time.
-The route tooltip shows how many local paths the browser tried; ask for it when a test goes wrong.
+Scan picks the iPhone back camera that switches lens by itself (`Back Triple Camera` or `Back Dual Wide Camera`, as the camera
+app does for close and far codes), shows **Camera** to switch between back cameras (the choice is kept, key `scan-camera`) and
+1×/2×/4× where the track has `zoom` (Android Chrome). `hunt()` switches by itself until the code is read: after `SETTLE` (2.5 s) it looks
+through every back camera once, measures the middle of the picture (`sharpness()`, Laplacian variance, at 1× only), stays on the sharpest
+(or the current one if it is within 80%), then steps the zoom; when that camera later drops under half its sharpness it looks again.
+Sharpness is only compared between lenses, never against a fixed limit (a small code on a plain wall scores low however sharp). It
+never leaves the iPhone Auto camera, and a press of Camera or a zoom button stops it (`manual`). Fake cameras (January 2027): blurred
+main lens, sharp close-up lens, joined in 3.9 s; tiny far code, joined at 2× in 9.4 s. Not yet tried on a real Android phone. jsQR reads the middle of the picture at full size every other time, so a
+small far code is found (tested with fake cameras, January 2027: the old reader missed a code of 2 pixels a module). The route tooltip shows how many local paths the browser tried; ask for it when a test goes wrong.
 Tested on an iPhone hotspot (December 2026): PC to the iPhone itself went local (host to host),
 but PC to an Android on the same hotspot went srflx to srflx with "local paths 0 of 0": the
 browsers' hidden local names (mDNS) are not found between two hotspot clients (the iPhone, being
